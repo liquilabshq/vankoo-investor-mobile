@@ -1,49 +1,153 @@
 package com.liquilabs.vankoo.investor
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.liquilabs.vankoo.investor.core.designsystem.VankooRadius
+import com.liquilabs.vankoo.investor.core.designsystem.VankooSize
+import com.liquilabs.vankoo.investor.core.designsystem.VankooSpacing
+import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
 
-import vankoo.shared.generated.resources.Res
-import vankoo.shared.generated.resources.compose_multiplatform
-
+/**
+ * Throwaway harness that proves the token pipeline reaches the screen.
+ * Delete it once the first real feature lands.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-@Preview
 fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
+    var dark by remember { mutableStateOf(false) }
+
+    VankooTheme(darkTheme = dark) {
+        val colors = VankooTheme.colors
+        val type = VankooTheme.typography
+
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
+                .background(colors.surfaceBase)
                 .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(VankooSpacing.pageMargin),
+            verticalArrangement = Arrangement.spacedBy(VankooSpacing.xl),
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column {
+                    Text("VANKOO · TOKENS", style = type.overline, color = colors.textMuted)
+                    Text("vankoo", style = type.display, color = colors.textPrimary)
                 }
+                Button(onClick = { dark = !dark }) {
+                    Text(if (dark) "Claro" else "Oscuro", style = type.captionStrong)
+                }
+            }
+
+            Text(
+                "Todo lo de abajo sale de la librería de Figma. Ningún color está escrito a mano.",
+                style = type.body,
+                color = colors.textSecondary,
+            )
+
+            // Botones: la regla dura es etiqueta navy sobre el verde de marca.
+            Section("Acciones", type, colors.textPrimary) {
+                Row(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
+                    Pill("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
+                    Pill("Transferir", colors.actionSecondaryBg, colors.actionSecondaryFg, type)
+                }
+            }
+
+            Section("Estado de factura", type, colors.textPrimary) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
+                    verticalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
+                ) {
+                    Pill("Leyendo datos", colors.statusOcrProcessingBg, colors.statusOcrProcessingFg, type)
+                    Pill("Datos extraídos", colors.statusDataExtractedBg, colors.statusDataExtractedFg, type)
+                    Pill("Aprobada", colors.statusApprovedBg, colors.statusApprovedFg, type)
+                    Pill("Requiere revisión", colors.statusRequiresReviewBg, colors.statusRequiresReviewFg, type)
+                    Pill("Rechazada", colors.statusRejectedBg, colors.statusRejectedFg, type)
+                }
+            }
+
+            Section("Dinero", type, colors.textPrimary) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.lg)) {
+                    Text("+ S/ 850.00", style = type.numeric, color = colors.financePositiveFg)
+                    Text("− S/ 2,000.00", style = type.numeric, color = colors.financeNegativeFg)
+                    Text("S/ 12,450.00", style = type.numeric, color = colors.financeNeutralFg)
+                }
+            }
+
+            // Superficie invertida: el delta usa /on-inverse o cae a 2.92:1.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.surfaceInverse, RoundedCornerShape(VankooRadius.lg))
+                    .padding(VankooSpacing.cardPadding),
+                verticalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
+            ) {
+                Text("LIQUIDEZ DISPONIBLE", style = type.overline, color = colors.textSecondaryOnInverse)
+                Text("S/ 12,450.00", style = type.numericXl, color = colors.textInverse)
+                Text("↗ +12% este mes", style = type.caption, color = colors.financePositiveOnInverse)
+            }
+
+            Section("Diacríticos", type, colors.textPrimary) {
+                Text("ÁÉÍÓÚ ÑÜ ¿¡", style = type.display, color = colors.textPrimary)
             }
         }
     }
+}
+
+@Composable
+private fun Section(
+    title: String,
+    type: com.liquilabs.vankoo.investor.core.designsystem.VankooTypography,
+    titleColor: Color,
+    content: @Composable () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
+        Text(title, style = type.h3, color = titleColor)
+        content()
+    }
+}
+
+@Composable
+private fun Pill(
+    label: String,
+    background: Color,
+    foreground: Color,
+    type: com.liquilabs.vankoo.investor.core.designsystem.VankooTypography,
+) {
+    Text(
+        text = label,
+        style = type.captionStrong,
+        color = foreground,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .background(background, RoundedCornerShape(VankooRadius.full))
+            .padding(horizontal = VankooSpacing.md, vertical = VankooSpacing.sm),
+    )
 }
