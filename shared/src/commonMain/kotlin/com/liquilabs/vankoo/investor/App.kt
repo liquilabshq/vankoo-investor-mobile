@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.liquilabs.vankoo.investor.core.designsystem.VankooRadius
+import com.liquilabs.vankoo.investor.core.designsystem.VankooShapes
 import com.liquilabs.vankoo.investor.core.designsystem.VankooSize
 import com.liquilabs.vankoo.investor.core.designsystem.VankooSpacing
 import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
@@ -61,7 +61,14 @@ fun App() {
                     Text("VANKOO · TOKENS", style = type.overline, color = colors.textMuted)
                     Text("vankoo", style = type.display, color = colors.textPrimary)
                 }
-                Button(onClick = { dark = !dark }) {
+                // Harness only. The real app calls VankooTheme { } with no
+                // argument and follows the device setting.
+                //
+                // The shape is passed explicitly because Material 3 buttons
+                // default to a fully rounded token that is not one of the five
+                // Shapes slots, so filling MaterialTheme.shapes does not reach
+                // them. Vankoo's own button will not have this problem.
+                Button(onClick = { dark = !dark }, shape = MaterialTheme.shapes.medium) {
                     Text(if (dark) "Claro" else "Oscuro", style = type.captionStrong)
                 }
             }
@@ -75,8 +82,8 @@ fun App() {
             // Botones: la regla dura es etiqueta navy sobre el verde de marca.
             Section("Acciones", type, colors.textPrimary) {
                 Row(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
-                    Pill("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
-                    Pill("Transferir", colors.actionSecondaryBg, colors.actionSecondaryFg, type)
+                    ActionButton("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
+                    ActionButton("Transferir", colors.actionSecondaryBg, colors.actionSecondaryFg, type)
                 }
             }
 
@@ -105,7 +112,7 @@ fun App() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.surfaceInverse, RoundedCornerShape(VankooRadius.lg))
+                    .background(colors.surfaceInverse, VankooShapes.lg)
                     .padding(VankooSpacing.cardPadding),
                 verticalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
             ) {
@@ -134,6 +141,25 @@ private fun Section(
     }
 }
 
+/** Action surface: 8dp corner, the same one the web and Figma use. */
+@Composable
+private fun ActionButton(
+    label: String,
+    background: Color,
+    foreground: Color,
+    type: com.liquilabs.vankoo.investor.core.designsystem.VankooTypography,
+) {
+    Text(
+        text = label,
+        style = type.bodyStrong,
+        color = foreground,
+        modifier = Modifier
+            .background(background, VankooShapes.md)
+            .padding(horizontal = VankooSpacing.lg, vertical = VankooSpacing.md),
+    )
+}
+
+/** Status badge. Pill shape belongs here and nowhere else. */
 @Composable
 private fun Pill(
     label: String,
@@ -147,7 +173,7 @@ private fun Pill(
         color = foreground,
         textAlign = TextAlign.Center,
         modifier = Modifier
-            .background(background, RoundedCornerShape(VankooRadius.full))
+            .background(background, VankooShapes.full)
             .padding(horizontal = VankooSpacing.md, vertical = VankooSpacing.sm),
     )
 }
