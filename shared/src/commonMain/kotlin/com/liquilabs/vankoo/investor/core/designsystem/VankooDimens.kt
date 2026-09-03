@@ -13,27 +13,40 @@ import androidx.compose.ui.unit.dp
  */
 @Immutable
 object VankooSpacing {
-    val none = 0.dp
-    val xxs = 2.dp
-    val xs = 4.dp
-    val sm = 8.dp
-    val md = 12.dp
-    val lg = 16.dp
-    val xl = 24.dp
-    val xxl = 32.dp
-    val xxxl = 40.dp
+    // The scale, named by its value so it reads the same here, in the CSS and
+    // in Figma. T-shirt names were tried first and do not survive the scale:
+    // the step after xxxl would have to be xxxxl.
+    val s0 = 0.dp
+    val s2 = 2.dp
+    val s4 = 4.dp
+    val s8 = 8.dp
+    val s12 = 12.dp
+    val s16 = 16.dp
+    val s24 = 24.dp
+    val s32 = 32.dp
+    val s40 = 40.dp
+    val s48 = 48.dp
+    val s56 = 56.dp
+    val s64 = 64.dp
+    val s80 = 80.dp
+    val s96 = 96.dp
+    val s120 = 120.dp
+
+    // Named uses, from the Mobile column of the Density collection. Prefer
+    // these over a raw step when the value has a reason.
 
     /** Horizontal breathing room at the screen edge. */
-    val pageMargin = 16.dp
+    val pageMargin = s16
 
     /** Gap between sibling blocks inside a screen. */
-    val gutter = 16.dp
+    val gutter = s16
 
     /** Gap between major sections. */
-    val section = 32.dp
+    val section = s32
 
     /** Inner padding of a card. */
-    val cardPadding = 16.dp
+    val cardPadding = s16
+
 }
 
 @Immutable
@@ -45,7 +58,7 @@ object VankooRadius {
     val xl = 16.dp
 
     /** Pill. Large enough that any realistic control ends up fully rounded. */
-    val full = 999.dp
+    val full = 9999.dp
 }
 
 @Immutable
