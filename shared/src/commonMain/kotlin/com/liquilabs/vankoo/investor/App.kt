@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
@@ -81,9 +83,23 @@ fun App() {
 
             // Botones: la regla dura es etiqueta navy sobre el verde de marca.
             Section("Acciones", type, colors.textPrimary) {
-                Row(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
-                    ActionButton("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
-                    ActionButton("Transferir", colors.actionSecondaryBg, colors.actionSecondaryFg, type)
+                Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        ActionButton("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
+                        ActionButton("Transferir", colors.actionSecondaryBg, colors.actionSecondaryFg, type)
+                    }
+                    // Los tres tamanos, en densidad Mobile: 40 / 44 / 56.
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        ActionButton("SM", colors.actionPrimaryBg, colors.actionPrimaryFg, type, VankooSize.controlSm)
+                        ActionButton("MD", colors.actionPrimaryBg, colors.actionPrimaryFg, type, VankooSize.controlMd)
+                        ActionButton("LG", colors.actionPrimaryBg, colors.actionPrimaryFg, type, VankooSize.controlLg)
+                    }
                 }
             }
 
@@ -141,21 +157,29 @@ private fun Section(
     }
 }
 
-/** Action surface: 8dp corner, the same one the web and Figma use. */
+/**
+ * Action surface. Height comes from the control tokens rather than from
+ * padding, so a button is one of the three defined sizes instead of whatever
+ * its text and padding happen to add up to.
+ */
 @Composable
 private fun ActionButton(
     label: String,
     background: Color,
     foreground: Color,
     type: com.liquilabs.vankoo.investor.core.designsystem.VankooTypography,
+    height: androidx.compose.ui.unit.Dp = VankooSize.controlMd,
 ) {
     Text(
         text = label,
         style = type.bodyStrong,
         color = foreground,
+        textAlign = TextAlign.Center,
         modifier = Modifier
             .background(background, VankooShapes.md)
-            .padding(horizontal = VankooSpacing.lg, vertical = VankooSpacing.md),
+            .height(height)
+            .wrapContentHeight(Alignment.CenterVertically)
+            .padding(horizontal = VankooSize.controlPaddingX),
     )
 }
 
