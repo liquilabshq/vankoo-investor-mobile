@@ -6,6 +6,7 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -65,6 +66,7 @@ fun VankooTheme(
         MaterialTheme(
             colorScheme = colors.toMaterialScheme(darkTheme),
             typography = typography.toMaterialTypography(),
+            shapes = vankooMaterialShapes,
             content = content,
         )
     }
@@ -113,6 +115,20 @@ private fun VankooTypography.toMaterialTypography() = Typography(
     labelLarge = bodyStrong,
     labelMedium = captionStrong,
     labelSmall = overline,
+)
+
+/**
+ * Material's shape slots, filled from the Figma radius scale.
+ *
+ * Without this Material 3 rounds buttons fully, which is its opinion and not
+ * ours: the Figma component says 8dp and so does the web.
+ */
+private val vankooMaterialShapes = Shapes(
+    extraSmall = VankooShapes.sm,
+    small = VankooShapes.md,
+    medium = VankooShapes.md,
+    large = VankooShapes.lg,
+    extraLarge = VankooShapes.xl,
 )
 
 /** Flat press tint, used instead of Material's ripple. */

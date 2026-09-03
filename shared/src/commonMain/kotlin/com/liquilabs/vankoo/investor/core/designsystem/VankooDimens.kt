@@ -69,3 +69,21 @@ object VankooSize {
     val iconMd: Dp = 20.dp
     val iconLg: Dp = 24.dp
 }
+
+/**
+ * Corner shapes, from the Figma radius scale.
+ *
+ * These exist because Material 3 rounds its buttons fully by default. Vankoo
+ * is a brand language rather than a platform one, so a button here has the
+ * same 8dp corner it has on the web; leaving Material's default in place
+ * would make the same product look different on each surface.
+ */
+object VankooShapes {
+    val sm = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.sm)
+    val md = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.md)
+    val lg = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.lg)
+    val xl = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.xl)
+
+    /** Pill. Status badges and avatars only — never an action. */
+    val full = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.full)
+}
