@@ -87,3 +87,25 @@ object VankooShapes {
     /** Pill. Status badges and avatars only — never an action. */
     val full = androidx.compose.foundation.shape.RoundedCornerShape(VankooRadius.full)
 }
+
+/**
+ * Elevation levels, matching Elevation/1..3 in the Figma library.
+ *
+ * These are single Dp values because Compose models one shadow per surface
+ * while Figma stacks two, so the match is in intent rather than in exact
+ * geometry. Pair them with [VankooPalette] shadow colours through
+ * Modifier.shadow(ambientColor =, spotColor =) where the platform supports it.
+ *
+ * In dark mode prefer raising the surface (surfaceRaised over surfaceBase) to
+ * adding a shadow: a shadow barely reads against a dark ground.
+ */
+object VankooElevation {
+    /** A card at rest. */
+    val level1 = 2.dp
+
+    /** Dropdown, popover. */
+    val level2 = 6.dp
+
+    /** Modal, bottom sheet. */
+    val level3 = 16.dp
+}
