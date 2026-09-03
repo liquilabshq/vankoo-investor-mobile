@@ -52,7 +52,7 @@ fun App() {
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(VankooSpacing.pageMargin),
-            verticalArrangement = Arrangement.spacedBy(VankooSpacing.xl),
+            verticalArrangement = Arrangement.spacedBy(VankooSpacing.s24),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -83,9 +83,9 @@ fun App() {
 
             // Botones: la regla dura es etiqueta navy sobre el verde de marca.
             Section("Acciones", type, colors.textPrimary) {
-                Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
+                Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.s8)) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm),
+                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s8),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         ActionButton("Adelantar factura", colors.actionPrimaryBg, colors.actionPrimaryFg, type)
@@ -93,7 +93,7 @@ fun App() {
                     }
                     // Los tres tamanos, en densidad Mobile: 40 / 44 / 56.
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.sm),
+                        horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s8),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         ActionButton("SM", colors.actionPrimaryBg, colors.actionPrimaryFg, type, VankooSize.controlSm)
@@ -105,8 +105,8 @@ fun App() {
 
             Section("Estado de factura", type, colors.textPrimary) {
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
-                    verticalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
+                    horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s4),
+                    verticalArrangement = Arrangement.spacedBy(VankooSpacing.s4),
                 ) {
                     Pill("Leyendo datos", colors.statusOcrProcessingBg, colors.statusOcrProcessingFg, type)
                     Pill("Datos extraídos", colors.statusDataExtractedBg, colors.statusDataExtractedFg, type)
@@ -117,7 +117,7 @@ fun App() {
             }
 
             Section("Dinero", type, colors.textPrimary) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.lg)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s16)) {
                     Text("+ S/ 850.00", style = type.numeric, color = colors.financePositiveFg)
                     Text("− S/ 2,000.00", style = type.numeric, color = colors.financeNegativeFg)
                     Text("S/ 12,450.00", style = type.numeric, color = colors.financeNeutralFg)
@@ -130,7 +130,7 @@ fun App() {
                     .fillMaxWidth()
                     .background(colors.surfaceInverse, VankooShapes.lg)
                     .padding(VankooSpacing.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(VankooSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(VankooSpacing.s4),
             ) {
                 Text("LIQUIDEZ DISPONIBLE", style = type.overline, color = colors.textSecondaryOnInverse)
                 Text("S/ 12,450.00", style = type.numericXl, color = colors.textInverse)
@@ -151,7 +151,7 @@ private fun Section(
     titleColor: Color,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.sm)) {
+    Column(verticalArrangement = Arrangement.spacedBy(VankooSpacing.s8)) {
         Text(title, style = type.h3, color = titleColor)
         content()
     }
@@ -198,6 +198,6 @@ private fun Pill(
         textAlign = TextAlign.Center,
         modifier = Modifier
             .background(background, VankooShapes.full)
-            .padding(horizontal = VankooSpacing.md, vertical = VankooSpacing.sm),
+            .padding(horizontal = VankooSpacing.s12, vertical = VankooSpacing.s8),
     )
 }
