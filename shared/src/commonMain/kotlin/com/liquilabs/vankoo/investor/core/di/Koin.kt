@@ -1,5 +1,7 @@
 package com.liquilabs.vankoo.investor.core.di
 
+import com.liquilabs.vankoo.investor.home.homeModule
+import com.liquilabs.vankoo.investor.iam.iamModule
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -16,11 +18,15 @@ expect val platformModule: Module
 /** Cross-cutting bindings shared by every context. */
 val coreModule: Module = module { }
 
+/** Every context's module, in one place. */
+val vankooModules: List<Module> = listOf(coreModule, iamModule, homeModule)
+
 /**
  * Starts the container. Each platform calls this once at launch through its own
  * entry point, which is what keeps Koin out of the platform app modules.
  */
 fun initKoin(appDeclaration: KoinApplication.() -> Unit = {}) = startKoin {
     appDeclaration()
-    modules(platformModule, coreModule)
+    modules(platformModule)
+    modules(vankooModules)
 }
