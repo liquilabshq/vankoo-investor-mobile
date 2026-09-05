@@ -83,6 +83,16 @@ data class VankooColors(
     val accentGreenFinanceBg: Color,
     val avatarBg: Color,
     val avatarFg: Color,
+    // Decoration for fixed-brand surfaces. The panel is navy in BOTH modes, like
+    // the Logo, so only decorDot flips; it is the one that sits on surfaceBase.
+    // A fixed surface needs a fixed foreground: using textInverse here drops to
+    // 1.92:1 in dark. Opacity is not a token — keep the green under 20%.
+    val decorPanelFrom: Color,
+    val decorPanelTo: Color,
+    val decorPanelFg: Color,
+    val decorLightPrimary: Color,
+    val decorLightSecondary: Color,
+    val decorDot: Color,
     // Chart series, in the order the web assigns them.
     val chart1: Color,
     val chart2: Color,
@@ -184,6 +194,12 @@ internal val vankooLightColors = VankooColors(
     accentGreenFinanceBg = VankooPalette.green100,
     avatarBg = VankooPalette.navy100,
     avatarFg = VankooPalette.navy700,
+    decorPanelFrom = VankooPalette.navy800,
+    decorPanelTo = VankooPalette.navy950,
+    decorPanelFg = VankooPalette.white,
+    decorLightPrimary = VankooPalette.green400,
+    decorLightSecondary = VankooPalette.green500,
+    decorDot = VankooPalette.gray300,
     chart1 = VankooPalette.green400,
     chart2 = VankooPalette.indigo600,
     chart3 = VankooPalette.amber400,
@@ -284,6 +300,12 @@ internal val vankooDarkColors = VankooColors(
     accentGreenFinanceBg = VankooPalette.green900,
     avatarBg = VankooPalette.navy800,
     avatarFg = VankooPalette.navy200,
+    decorPanelFrom = VankooPalette.navy800,
+    decorPanelTo = VankooPalette.navy950,
+    decorPanelFg = VankooPalette.white,
+    decorLightPrimary = VankooPalette.green400,
+    decorLightSecondary = VankooPalette.green500,
+    decorDot = VankooPalette.navy800,
     chart1 = VankooPalette.green400,
     chart2 = VankooPalette.indigo600,
     chart3 = VankooPalette.amber400,
