@@ -1,7 +1,10 @@
 package com.liquilabs.vankoo.investor.core.di
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import com.liquilabs.vankoo.investor.core.config.AppConfig
 import com.liquilabs.vankoo.investor.core.network.AuthTokenSource
+import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
 import com.liquilabs.vankoo.investor.iam.application.SignIn
 import com.liquilabs.vankoo.investor.iam.application.SignOut
@@ -14,6 +17,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 
 /**
  * Koin resolves at runtime, so a missing binding is a crash on first use rather
@@ -30,11 +34,16 @@ class KoinGraphTest {
     @Test
     fun everyDefinitionResolves() {
         val koin = startKoin {
-            modules(platformModule)
+            // Stand-ins for what each platform provides: the real bindings need an
+            // Android Application or the iOS document directory, neither of which
+            // exists in a host test. What is under test is that the shared graph has
+            // no holes, and those two are its only inputs.
+            modules(testPlatformModule)
             modules(vankooModules)
         }.koin
 
         koin.get<AppConfig>()
+        koin.get<DataStore<Preferences>>()
         koin.get<HttpClient>()
         koin.get<AuthTokenSource>()
         koin.get<IamApi>()
@@ -44,5 +53,11 @@ class KoinGraphTest {
         koin.get<SignUp>()
         koin.get<SignOut>()
         koin.get<ObserveSession>()
+    }
+
+    private val testPlatformModule = module {
+        single { AppConfig(apiBaseUrl = "http://localhost") }
+        // Never opened: DataStore does not touch the file until something reads it.
+        single { createVankooDataStore { "build/koin-graph-test.preferences_pb" } }
     }
 }

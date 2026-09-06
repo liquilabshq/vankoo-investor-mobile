@@ -2,12 +2,20 @@ package com.liquilabs.vankoo.investor.core.di
 
 import android.content.Context
 import com.liquilabs.vankoo.investor.core.config.AppConfig
+import com.liquilabs.vankoo.investor.core.storage.DATA_STORE_FILE_NAME
+import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
+import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformModule: Module = module {
     single { AppConfig(apiBaseUrl = API_BASE_URL) }
+
+    single {
+        val context: Context = androidApplication()
+        createVankooDataStore { context.filesDir.resolve(DATA_STORE_FILE_NAME).absolutePath }
+    }
 }
 
 /**

@@ -9,7 +9,7 @@ import com.liquilabs.vankoo.investor.iam.domain.repository.AuthRepository
 import com.liquilabs.vankoo.investor.iam.domain.repository.SessionStore
 import com.liquilabs.vankoo.investor.iam.infrastructure.HttpAuthRepository
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
-import com.liquilabs.vankoo.investor.iam.infrastructure.InMemorySessionStore
+import com.liquilabs.vankoo.investor.iam.infrastructure.DataStoreSessionStore
 import com.liquilabs.vankoo.investor.iam.presentation.signin.SignInViewModel
 import kotlinx.coroutines.flow.first
 import org.koin.core.module.dsl.viewModelOf
@@ -26,7 +26,7 @@ import org.koin.dsl.module
 val iamModule = module {
     single { IamApi(get()) }
     single<AuthRepository> { HttpAuthRepository(get()) }
-    single<SessionStore> { InMemorySessionStore() }
+    single<SessionStore> { DataStoreSessionStore(get()) }
 
     single<AuthTokenSource> {
         val sessions = get<SessionStore>()
