@@ -1,11 +1,24 @@
 package com.liquilabs.vankoo.investor.core.di
 
 import android.content.Context
+import com.liquilabs.vankoo.investor.core.config.AppConfig
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-actual val platformModule: Module = module { }
+actual val platformModule: Module = module {
+    single { AppConfig(apiBaseUrl = API_BASE_URL) }
+}
+
+/**
+ * How the emulator reaches the gateway running on this machine.
+ *
+ * 10.0.2.2 is the address the emulator maps the host's loopback to; localhost inside
+ * the emulator is the emulated device itself. On a physical phone this has to become
+ * the machine's address on the network, which is the moment this constant turns into
+ * a build field.
+ */
+private const val API_BASE_URL = "http://10.0.2.2:8080"
 
 /**
  * Entry point for the Android app module.
