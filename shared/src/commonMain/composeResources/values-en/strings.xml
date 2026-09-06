@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_tagline">Your liquidity, today.</string>
+    <string name="error_network">We could not reach Vankoo. Try again in a few minutes.</string>
+    <string name="error_server">The server did not answer the way we expected.</string>
+    <string name="error_unexpected">Something went wrong. Please try again.</string>
+    <string name="home_signed_in_as">Signed in as</string>
+    <string name="home_sign_out">Sign out</string>
+</resources>

@@ -31,21 +31,15 @@ import com.composables.icons.lucide.Lucide
 import com.liquilabs.vankoo.investor.core.designsystem.VankooSpacing
 import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
 import com.liquilabs.vankoo.investor.core.designsystem.components.VankooButton
-import com.liquilabs.vankoo.investor.core.result.AppError
-import com.liquilabs.vankoo.investor.iam.domain.model.SignInFailure
+import com.liquilabs.vankoo.investor.iam.presentation.iamMessage
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import vankoo.shared.generated.resources.Res
-import vankoo.shared.generated.resources.error_network
-import vankoo.shared.generated.resources.error_server
-import vankoo.shared.generated.resources.error_unexpected
-import vankoo.shared.generated.resources.sign_in_email_label
-import vankoo.shared.generated.resources.sign_in_error_email_shape
-import vankoo.shared.generated.resources.sign_in_error_invalid_credentials
-import vankoo.shared.generated.resources.sign_in_error_user_not_found
-import vankoo.shared.generated.resources.sign_in_password_hide
-import vankoo.shared.generated.resources.sign_in_password_label
-import vankoo.shared.generated.resources.sign_in_password_show
+import vankoo.shared.generated.resources.iam_error_email_shape
+import vankoo.shared.generated.resources.iam_field_email
+import vankoo.shared.generated.resources.iam_field_password
+import vankoo.shared.generated.resources.iam_field_password_hide
+import vankoo.shared.generated.resources.iam_field_password_show
 import vankoo.shared.generated.resources.sign_in_submit
 import vankoo.shared.generated.resources.sign_in_subtitle
 import vankoo.shared.generated.resources.sign_in_title
@@ -106,11 +100,11 @@ private fun SignInContent(
             value = state.email,
             onValueChange = onEmailChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(Res.string.sign_in_email_label)) },
+            label = { Text(stringResource(Res.string.iam_field_email)) },
             singleLine = true,
             isError = state.emailMalformed,
             supportingText = if (state.emailMalformed) {
-                { Text(stringResource(Res.string.sign_in_error_email_shape)) }
+                { Text(stringResource(Res.string.iam_error_email_shape)) }
             } else {
                 null
             },
@@ -124,7 +118,7 @@ private fun SignInContent(
             value = state.password,
             onValueChange = onPasswordChange,
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(Res.string.sign_in_password_label)) },
+            label = { Text(stringResource(Res.string.iam_field_password)) },
             singleLine = true,
             visualTransformation = if (state.passwordVisible) {
                 VisualTransformation.None
@@ -137,9 +131,9 @@ private fun SignInContent(
                         imageVector = if (state.passwordVisible) Lucide.EyeOff else Lucide.Eye,
                         contentDescription = stringResource(
                             if (state.passwordVisible) {
-                                Res.string.sign_in_password_hide
+                                Res.string.iam_field_password_hide
                             } else {
-                                Res.string.sign_in_password_show
+                                Res.string.iam_field_password_show
                             }
                         ),
                     )
@@ -153,7 +147,7 @@ private fun SignInContent(
         )
 
         state.error?.let { error ->
-            Text(text = error.message(), style = type.caption, color = colors.stateErrorFg)
+            Text(text = error.iamMessage(), style = type.caption, color = colors.stateErrorFg)
         }
 
         VankooButton(
@@ -163,21 +157,5 @@ private fun SignInContent(
             enabled = state.canSubmit,
             loading = state.submitting,
         )
-    }
-}
-
-/**
- * Wording lives here and nowhere else. What failed is a domain fact; how to say
- * it is a screen's decision, and the same failure reads differently elsewhere.
- */
-@Composable
-private fun AppError.message(): String = when (this) {
-    AppError.Network -> stringResource(Res.string.error_network)
-    is AppError.Server -> stringResource(Res.string.error_server)
-    is AppError.Unexpected -> stringResource(Res.string.error_unexpected)
-    is AppError.Business -> when (reason) {
-        SignInFailure.InvalidCredentials -> stringResource(Res.string.sign_in_error_invalid_credentials)
-        SignInFailure.UserNotFound -> stringResource(Res.string.sign_in_error_user_not_found)
-        else -> stringResource(Res.string.error_unexpected)
     }
 }

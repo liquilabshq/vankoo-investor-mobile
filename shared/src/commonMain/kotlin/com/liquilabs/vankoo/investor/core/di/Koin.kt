@@ -1,5 +1,6 @@
 package com.liquilabs.vankoo.investor.core.di
 
+import com.liquilabs.vankoo.investor.core.network.networkModule
 import com.liquilabs.vankoo.investor.home.homeModule
 import com.liquilabs.vankoo.investor.iam.iamModule
 import org.koin.core.KoinApplication
@@ -19,7 +20,7 @@ expect val platformModule: Module
 val coreModule: Module = module { }
 
 /** Every context's module, in one place. */
-val vankooModules: List<Module> = listOf(coreModule, iamModule, homeModule)
+val vankooModules: List<Module> = listOf(coreModule, networkModule, iamModule, homeModule)
 
 /**
  * Starts the container. Each platform calls this once at launch through its own
