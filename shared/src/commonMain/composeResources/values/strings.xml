@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_tagline">Tu liquidez, hoy.</string>
+    <string name="error_network">No pudimos conectar con Vankoo. Inténtalo en unos minutos.</string>
+    <string name="error_server">El servidor no respondió como esperábamos.</string>
+    <string name="error_unexpected">Algo salió mal. Inténtalo de nuevo.</string>
+    <string name="home_signed_in_as">Sesión iniciada como</string>
+    <string name="home_sign_out">Cerrar sesión</string>
+</resources>
