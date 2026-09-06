@@ -6,6 +6,8 @@ import com.liquilabs.vankoo.investor.core.config.AppConfig
 import com.liquilabs.vankoo.investor.core.network.AuthTokenSource
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
+import com.liquilabs.vankoo.investor.iam.application.RequestPasswordReset
+import com.liquilabs.vankoo.investor.iam.application.ResetPassword
 import com.liquilabs.vankoo.investor.iam.application.SignIn
 import com.liquilabs.vankoo.investor.iam.application.SignOut
 import com.liquilabs.vankoo.investor.iam.application.SignUp
@@ -51,6 +53,8 @@ class KoinGraphTest {
         koin.get<SessionStore>()
         koin.get<SignIn>()
         koin.get<SignUp>()
+        koin.get<RequestPasswordReset>()
+        koin.get<ResetPassword>()
         koin.get<SignOut>()
         koin.get<ObserveSession>()
     }

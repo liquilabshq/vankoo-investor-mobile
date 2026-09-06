@@ -21,3 +21,13 @@ data object RecoverPasswordRoute
 /** The address is shown back on the screen, so it travels with the route. */
 @Serializable
 data class RecoverPasswordSentRoute(val email: String)
+
+/**
+ * Where the link from the recovery email lands.
+ *
+ * The token is nullable because this destination is also reachable from a deep link
+ * that arrived malformed — a mail client that broke the URL across lines, a copy that
+ * lost the tail. The screen says so rather than pretending it has something to send.
+ */
+@Serializable
+data class ResetPasswordRoute(val token: String? = null)

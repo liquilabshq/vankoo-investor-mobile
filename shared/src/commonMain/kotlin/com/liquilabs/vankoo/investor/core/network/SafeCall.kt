@@ -52,6 +52,34 @@ suspend inline fun <reified T> safeApiCall(
     }
 }
 
+/**
+ * The same funnel for a call whose success has no body to read.
+ *
+ * A 202 or a 204 is an answer, not an empty payload: asking the decoder for a value
+ * that the contract says is not there would turn a correct response into a
+ * SerializationException. The failure path is identical — that is the whole point of
+ * it living beside [safeApiCall] rather than being written again per call site.
+ */
+suspend fun safeEmptyApiCall(
+    businessReason: (String) -> BusinessReason?,
+    call: suspend () -> HttpResponse,
+): AppResult<Unit> = try {
+    val response = call()
+    if (response.status.isSuccess()) {
+        AppResult.Success(Unit)
+    } else {
+        AppResult.Failure(response.toAppError(businessReason))
+    }
+} catch (failure: Throwable) {
+    if (failure.isTransport()) {
+        Napier.w("The request never completed: ${failure.message}", tag = "http")
+        AppResult.Failure(AppError.Network)
+    } else {
+        Napier.e("Unexpected failure", failure, tag = "http")
+        AppResult.Failure(AppError.Unexpected(failure))
+    }
+}
+
 /** Reads the failure out of a response that already came back non-2xx. */
 suspend fun HttpResponse.toAppError(businessReason: (String) -> BusinessReason?): AppError {
     val problem = runCatching { body<ProblemDetailDto>() }.getOrNull()

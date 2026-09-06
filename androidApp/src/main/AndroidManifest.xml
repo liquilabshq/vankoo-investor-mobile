@@ -14,11 +14,29 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:exported="true"
+            android:launchMode="singleTop"
             android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!--
+              El enlace del correo de recuperación. Esquema propio y no https porque un
+              enlace https solo abre la app cuando el sitio sirve el assetlinks.json
+              desde un dominio nuestro, y todavía no hay dominio.
+
+              singleTop arriba va con esto: sin él, cada enlace abriría otra copia de la
+              actividad encima de la que ya estaba.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="vankoo" android:host="reset-password" />
             </intent-filter>
         </activity>
     </application>

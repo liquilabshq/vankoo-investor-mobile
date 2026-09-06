@@ -16,6 +16,7 @@ import com.liquilabs.vankoo.investor.core.result.BusinessReason
 enum class IamFailure(val code: String) : BusinessReason {
     EmailAlreadyInUse("email-already-in-use"),
     InvalidCredentials("invalid-credentials"),
+    InvalidPasswordResetToken("invalid-password-reset-token"),
     RoleNotAllowed("role-not-allowed"),
     ValidationFailed("validation-failed"),
     InvalidRequest("invalid-request"),
