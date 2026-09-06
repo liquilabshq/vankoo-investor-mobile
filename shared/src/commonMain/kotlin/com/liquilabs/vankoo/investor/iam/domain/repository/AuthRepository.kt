@@ -15,4 +15,16 @@ interface AuthRepository {
      * anyone in. That is the service's shape, not a simplification here.
      */
     suspend fun signUp(email: Email, password: String): AppResult<User>
+
+    /**
+     * Asks IAM to send a recovery link.
+     *
+     * Succeeds for any address IAM accepts, whether or not it has an account: the
+     * service answers the same either way, and a client that could tell them apart
+     * would be a way of finding out who is registered.
+     */
+    suspend fun requestPasswordReset(email: Email): AppResult<Unit>
+
+    /** Spends a recovery link on a new password. */
+    suspend fun resetPassword(token: String, password: String): AppResult<Unit>
 }

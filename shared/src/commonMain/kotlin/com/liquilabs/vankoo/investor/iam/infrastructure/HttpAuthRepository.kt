@@ -7,6 +7,8 @@ import com.liquilabs.vankoo.investor.iam.domain.model.Role
 import com.liquilabs.vankoo.investor.iam.domain.model.Session
 import com.liquilabs.vankoo.investor.iam.domain.model.User
 import com.liquilabs.vankoo.investor.iam.domain.repository.AuthRepository
+import com.liquilabs.vankoo.investor.iam.infrastructure.dto.ForgotPasswordRequestDto
+import com.liquilabs.vankoo.investor.iam.infrastructure.dto.ResetPasswordRequestDto
 import com.liquilabs.vankoo.investor.iam.infrastructure.dto.SignInRequestDto
 import com.liquilabs.vankoo.investor.iam.infrastructure.dto.SignUpRequestDto
 
@@ -26,4 +28,10 @@ class HttpAuthRepository(private val api: IamApi) : AuthRepository {
                 roles = listOf(Role.INVESTOR),
             )
         ).map { it.toDomain() }
+
+    override suspend fun requestPasswordReset(email: Email): AppResult<Unit> =
+        api.forgotPassword(ForgotPasswordRequestDto(email = email.value))
+
+    override suspend fun resetPassword(token: String, password: String): AppResult<Unit> =
+        api.resetPassword(ResetPasswordRequestDto(token = token, password = password))
 }

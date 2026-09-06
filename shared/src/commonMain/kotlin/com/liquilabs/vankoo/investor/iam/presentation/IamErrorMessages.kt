@@ -12,6 +12,7 @@ import vankoo.shared.generated.resources.error_unexpected
 import vankoo.shared.generated.resources.iam_error_email_already_in_use
 import vankoo.shared.generated.resources.iam_error_forbidden
 import vankoo.shared.generated.resources.iam_error_invalid_credentials
+import vankoo.shared.generated.resources.iam_error_invalid_password_reset_token
 import vankoo.shared.generated.resources.iam_error_invalid_request
 import vankoo.shared.generated.resources.iam_error_role_not_allowed
 import vankoo.shared.generated.resources.iam_error_unauthenticated
@@ -42,6 +43,7 @@ fun AppError.iamMessage(): String = when (this) {
 private fun IamFailure.messageResource(): StringResource = when (this) {
     IamFailure.EmailAlreadyInUse -> Res.string.iam_error_email_already_in_use
     IamFailure.InvalidCredentials -> Res.string.iam_error_invalid_credentials
+    IamFailure.InvalidPasswordResetToken -> Res.string.iam_error_invalid_password_reset_token
     IamFailure.RoleNotAllowed -> Res.string.iam_error_role_not_allowed
     IamFailure.ValidationFailed -> Res.string.iam_error_validation_failed
     IamFailure.InvalidRequest -> Res.string.iam_error_invalid_request
