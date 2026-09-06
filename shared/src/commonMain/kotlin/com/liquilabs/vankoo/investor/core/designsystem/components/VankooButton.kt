@@ -1,7 +1,8 @@
 package com.liquilabs.vankoo.investor.core.designsystem.components
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
@@ -11,11 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.liquilabs.vankoo.investor.core.designsystem.VankooShapes
 import com.liquilabs.vankoo.investor.core.designsystem.VankooSize
+import com.liquilabs.vankoo.investor.core.designsystem.VankooSpacing
 import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
 
 /**
@@ -69,21 +70,22 @@ fun VankooButton(
         ),
         contentPadding = PaddingValues(horizontal = VankooSize.controlPaddingX),
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            // The label keeps its place in the layout while loading, so the
-            // button does not resize and the form below it does not jump.
-            Text(
-                text = text,
-                style = VankooTheme.typography.bodyStrong,
-                modifier = Modifier.alpha(if (loading) 0f else 1f),
-            )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s8),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // The mockup keeps the label while loading and puts the spinner beside
+            // it, so the button says what it is doing rather than going blank.
             if (loading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(VankooSize.iconMd),
-                    color = content,
+                    // A loading button is a disabled button, so the spinner takes the
+                    // disabled foreground and not the variant's own.
+                    color = colors.actionDisabledFg,
                     strokeWidth = 2.dp,
                 )
             }
+            Text(text = text, style = VankooTheme.typography.bodyStrong)
         }
     }
 }

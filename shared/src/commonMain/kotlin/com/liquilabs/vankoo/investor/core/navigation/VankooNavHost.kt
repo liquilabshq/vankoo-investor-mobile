@@ -31,7 +31,7 @@ fun VankooNavHost(
     // token was cleared. Null means the answer has not arrived.
     var startDestination by remember { mutableStateOf<Any?>(null) }
     LaunchedEffect(Unit) {
-        startDestination = if (observeSession().first() != null) HomeRoute else SignInRoute
+        startDestination = if (observeSession().first() != null) HomeRoute else SignInRoute()
     }
 
     // One frame of nothing while a local file is read. There is no splash screen in
@@ -45,6 +45,7 @@ fun VankooNavHost(
         modifier = modifier,
     ) {
         iamGraph(
+            navController = navController,
             onSignedIn = {
                 navController.navigate(HomeRoute) {
                     // Sign-in leaves the stack, so back does not return to a
@@ -57,7 +58,7 @@ fun VankooNavHost(
         composable<HomeRoute> {
             HomeScreen(
                 onSignedOut = {
-                    navController.navigate(SignInRoute) {
+                    navController.navigate(SignInRoute()) {
                         popUpTo<HomeRoute> { inclusive = true }
                     }
                 },

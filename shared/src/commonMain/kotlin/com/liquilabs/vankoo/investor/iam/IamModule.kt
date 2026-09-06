@@ -11,6 +11,7 @@ import com.liquilabs.vankoo.investor.iam.infrastructure.HttpAuthRepository
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
 import com.liquilabs.vankoo.investor.iam.infrastructure.DataStoreSessionStore
 import com.liquilabs.vankoo.investor.iam.presentation.signin.SignInViewModel
+import com.liquilabs.vankoo.investor.iam.presentation.signup.SignUpViewModel
 import kotlinx.coroutines.flow.first
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -42,4 +43,5 @@ val iamModule = module {
     factory { ObserveSession(get()) }
 
     viewModelOf(::SignInViewModel)
+    viewModelOf(::SignUpViewModel)
 }
