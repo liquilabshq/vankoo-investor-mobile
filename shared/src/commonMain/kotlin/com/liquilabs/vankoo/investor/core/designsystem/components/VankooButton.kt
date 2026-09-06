@@ -19,7 +19,16 @@ import com.liquilabs.vankoo.investor.core.designsystem.VankooSize
 import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
 
 /**
- * The primary action.
+ * Which of the two filled buttons this is.
+ *
+ * Secondary is navy, not a lighter green: the mockups use it where the action leaves
+ * a flow rather than completing it — "back to sign in" on the sent screen — and a
+ * second green would read as a second way forward.
+ */
+enum class VankooButtonVariant { Primary, Secondary }
+
+/**
+ * A filled action.
  *
  * Height comes from the control tokens rather than from padding, so a button is
  * one of the three defined sizes instead of whatever its text happens to add up
@@ -34,9 +43,18 @@ fun VankooButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     loading: Boolean = false,
+    variant: VankooButtonVariant = VankooButtonVariant.Primary,
     height: Dp = VankooSize.controlLg,
 ) {
     val colors = VankooTheme.colors
+    val container = when (variant) {
+        VankooButtonVariant.Primary -> colors.actionPrimaryBg
+        VankooButtonVariant.Secondary -> colors.actionSecondaryBg
+    }
+    val content = when (variant) {
+        VankooButtonVariant.Primary -> colors.actionPrimaryFg
+        VankooButtonVariant.Secondary -> colors.actionSecondaryFg
+    }
 
     Button(
         onClick = onClick,
@@ -44,8 +62,8 @@ fun VankooButton(
         enabled = enabled && !loading,
         shape = VankooShapes.md,
         colors = ButtonDefaults.buttonColors(
-            containerColor = colors.actionPrimaryBg,
-            contentColor = colors.actionPrimaryFg,
+            containerColor = container,
+            contentColor = content,
             disabledContainerColor = colors.actionDisabledBg,
             disabledContentColor = colors.actionDisabledFg,
         ),
@@ -62,7 +80,7 @@ fun VankooButton(
             if (loading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(VankooSize.iconMd),
-                    color = colors.actionPrimaryFg,
+                    color = content,
                     strokeWidth = 2.dp,
                 )
             }
