@@ -2,6 +2,8 @@ package com.liquilabs.vankoo.investor.iam
 
 import com.liquilabs.vankoo.investor.core.network.AuthTokenSource
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
+import com.liquilabs.vankoo.investor.iam.application.RequestPasswordReset
+import com.liquilabs.vankoo.investor.iam.application.ResetPassword
 import com.liquilabs.vankoo.investor.iam.application.SignIn
 import com.liquilabs.vankoo.investor.iam.application.SignOut
 import com.liquilabs.vankoo.investor.iam.application.SignUp
@@ -10,6 +12,8 @@ import com.liquilabs.vankoo.investor.iam.domain.repository.SessionStore
 import com.liquilabs.vankoo.investor.iam.infrastructure.HttpAuthRepository
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
 import com.liquilabs.vankoo.investor.iam.infrastructure.DataStoreSessionStore
+import com.liquilabs.vankoo.investor.iam.presentation.recover.RecoverPasswordViewModel
+import com.liquilabs.vankoo.investor.iam.presentation.reset.ResetPasswordViewModel
 import com.liquilabs.vankoo.investor.iam.presentation.signin.SignInViewModel
 import com.liquilabs.vankoo.investor.iam.presentation.signup.SignUpViewModel
 import kotlinx.coroutines.flow.first
@@ -39,9 +43,13 @@ val iamModule = module {
 
     factory { SignIn(get(), get()) }
     factory { SignUp(get()) }
+    factory { RequestPasswordReset(get()) }
+    factory { ResetPassword(get()) }
     factory { SignOut(get()) }
     factory { ObserveSession(get()) }
 
     viewModelOf(::SignInViewModel)
     viewModelOf(::SignUpViewModel)
+    viewModelOf(::RecoverPasswordViewModel)
+    viewModelOf(::ResetPasswordViewModel)
 }

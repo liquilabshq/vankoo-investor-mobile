@@ -3,9 +3,11 @@ package com.liquilabs.vankoo.investor.iam.presentation.navigation
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
+import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import com.liquilabs.vankoo.investor.iam.presentation.recover.RecoverPasswordScreen
 import com.liquilabs.vankoo.investor.iam.presentation.recover.RecoverPasswordSentScreen
+import com.liquilabs.vankoo.investor.iam.presentation.reset.ResetPasswordScreen
 import com.liquilabs.vankoo.investor.iam.presentation.signin.SignInScreen
 import com.liquilabs.vankoo.investor.iam.presentation.signup.SignUpScreen
 
@@ -49,6 +51,21 @@ fun NavGraphBuilder.iamGraph(
         RecoverPasswordSentScreen(
             email = entry.toRoute<RecoverPasswordSentRoute>().email,
             onBackToSignIn = { navController.backToSignIn() },
+        )
+    }
+
+    composable<ResetPasswordRoute>(
+        // The only destination reachable from outside the app. The scheme is our own
+        // rather than https because an https link can only open the app once the site
+        // serves the App Links files from a domain we control, and it does not yet.
+        deepLinks = listOf(navDeepLink<ResetPasswordRoute>(basePath = "vankoo://reset-password")),
+    ) { entry ->
+        ResetPasswordScreen(
+            token = entry.toRoute<ResetPasswordRoute>().token.orEmpty(),
+            // Straight to sign-in: what anyone wants next is to get in, and that form
+            // is where the new password proves itself.
+            onPasswordChanged = { navController.backToSignIn() },
+            onAskForAnother = { navController.navigate(RecoverPasswordRoute) },
         )
     }
 }
