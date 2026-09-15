@@ -38,6 +38,21 @@
 
                 <data android:scheme="vankoo" android:host="reset-password" />
             </intent-filter>
+
+            <!--
+              A dónde vuelve Stripe al terminar o abandonar el Checkout de una recarga
+              (STRIPE_SUCCESS_URL / STRIPE_CANCEL_URL de Finance). No lleva a ninguna
+              pantalla: basta con que la app vuelva al frente, porque la pantalla de
+              espera consulta el depósito al reanudarse y decide sola.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="vankoo" android:host="deposits" />
+            </intent-filter>
         </activity>
     </application>
 

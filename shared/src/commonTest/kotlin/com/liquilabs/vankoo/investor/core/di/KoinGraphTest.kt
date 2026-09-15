@@ -15,6 +15,13 @@ import com.liquilabs.vankoo.investor.iam.application.SignUp
 import com.liquilabs.vankoo.investor.iam.domain.repository.AuthRepository
 import com.liquilabs.vankoo.investor.iam.domain.repository.SessionStore
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
+import com.liquilabs.vankoo.investor.finance.application.GetDeposit
+import com.liquilabs.vankoo.investor.finance.application.GetWallet
+import com.liquilabs.vankoo.investor.finance.application.GetWalletMovements
+import com.liquilabs.vankoo.investor.finance.application.InitiateDeposit
+import com.liquilabs.vankoo.investor.finance.domain.repository.DepositRepository
+import com.liquilabs.vankoo.investor.finance.domain.repository.WalletRepository
+import com.liquilabs.vankoo.investor.finance.infrastructure.FinanceApi
 import io.ktor.client.HttpClient
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -58,6 +65,13 @@ class KoinGraphTest {
         koin.get<ResetPassword>()
         koin.get<SignOut>()
         koin.get<ObserveSession>()
+        koin.get<FinanceApi>()
+        koin.get<WalletRepository>()
+        koin.get<DepositRepository>()
+        koin.get<GetWallet>()
+        koin.get<GetWalletMovements>()
+        koin.get<InitiateDeposit>()
+        koin.get<GetDeposit>()
     }
 
     private val testPlatformModule = module {
