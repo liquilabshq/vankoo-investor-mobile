@@ -20,6 +20,8 @@ data class VankooColors(
     val surfaceOverlay: Color,
     val surfaceSunken: Color,
     val surfaceInverse: Color,
+    /** Anything that receives content: inputs, the amount field, a payment method row. */
+    val surfaceField: Color,
     // Text
     val textPrimary: Color,
     val textSecondary: Color,
@@ -90,6 +92,10 @@ data class VankooColors(
     val decorPanelFrom: Color,
     val decorPanelTo: Color,
     val decorPanelFg: Color,
+    /** Labels on the panel. Fixed like the panel itself; not a palette step. */
+    val decorPanelFgMuted: Color,
+    /** A gain on the panel. finance/positive drops to 2.92:1 there, so this is its own value. */
+    val decorPanelFgPositive: Color,
     val decorLightPrimary: Color,
     val decorLightSecondary: Color,
     val decorDot: Color,
@@ -131,6 +137,7 @@ internal val vankooLightColors = VankooColors(
     surfaceOverlay = VankooPalette.white,
     surfaceSunken = VankooPalette.gray100,
     surfaceInverse = VankooPalette.navy900,
+    surfaceField = VankooPalette.gray50,
     // Text
     textPrimary = VankooPalette.navy900,
     textSecondary = VankooPalette.gray700,
@@ -197,6 +204,8 @@ internal val vankooLightColors = VankooColors(
     decorPanelFrom = VankooPalette.navy800,
     decorPanelTo = VankooPalette.navy950,
     decorPanelFg = VankooPalette.white,
+    decorPanelFgMuted = VankooPalette.panelFgMuted,
+    decorPanelFgPositive = VankooPalette.panelFgPositive,
     decorLightPrimary = VankooPalette.green400,
     decorLightSecondary = VankooPalette.green500,
     decorDot = VankooPalette.gray300,
@@ -237,6 +246,7 @@ internal val vankooDarkColors = VankooColors(
     surfaceOverlay = VankooPalette.navy900,
     surfaceSunken = VankooPalette.navy950,
     surfaceInverse = VankooPalette.white,
+    surfaceField = VankooPalette.navy950,
     // Text
     textPrimary = VankooPalette.gray100,
     textSecondary = VankooPalette.gray300,
@@ -303,6 +313,8 @@ internal val vankooDarkColors = VankooColors(
     decorPanelFrom = VankooPalette.navy800,
     decorPanelTo = VankooPalette.navy950,
     decorPanelFg = VankooPalette.white,
+    decorPanelFgMuted = VankooPalette.panelFgMuted,
+    decorPanelFgPositive = VankooPalette.panelFgPositive,
     decorLightPrimary = VankooPalette.green400,
     decorLightSecondary = VankooPalette.green500,
     decorDot = VankooPalette.navy800,

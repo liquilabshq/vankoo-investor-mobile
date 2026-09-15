@@ -1,5 +1,6 @@
 package com.liquilabs.vankoo.investor.core.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,13 +21,17 @@ import com.liquilabs.vankoo.investor.core.designsystem.VankooSpacing
 import com.liquilabs.vankoo.investor.core.designsystem.VankooTheme
 
 /**
- * Which of the two filled buttons this is.
+ * Which of the three buttons this is.
  *
  * Secondary is navy, not a lighter green: the mockups use it where the action leaves
  * a flow rather than completing it — "back to sign in" on the sent screen — and a
  * second green would read as a second way forward.
+ *
+ * Ghost is the tertiary: raised fill and a `border/strong` outline, so it stands
+ * proud of the surface the way a button should while a field sinks into it. Being
+ * opaque, it reads the same on any surface, dot grid behind it or not.
  */
-enum class VankooButtonVariant { Primary, Secondary }
+enum class VankooButtonVariant { Primary, Secondary, Ghost }
 
 /**
  * A filled action.
@@ -51,10 +56,16 @@ fun VankooButton(
     val container = when (variant) {
         VankooButtonVariant.Primary -> colors.actionPrimaryBg
         VankooButtonVariant.Secondary -> colors.actionSecondaryBg
+        VankooButtonVariant.Ghost -> colors.surfaceRaised
     }
     val content = when (variant) {
         VankooButtonVariant.Primary -> colors.actionPrimaryFg
         VankooButtonVariant.Secondary -> colors.actionSecondaryFg
+        VankooButtonVariant.Ghost -> colors.actionGhostFg
+    }
+    val border = when (variant) {
+        VankooButtonVariant.Ghost -> BorderStroke(VankooSize.borderHairline, colors.borderStrong)
+        else -> null
     }
 
     Button(
@@ -62,6 +73,7 @@ fun VankooButton(
         modifier = modifier.defaultMinSize(minHeight = height),
         enabled = enabled && !loading,
         shape = VankooShapes.md,
+        border = border,
         colors = ButtonDefaults.buttonColors(
             containerColor = container,
             contentColor = content,
