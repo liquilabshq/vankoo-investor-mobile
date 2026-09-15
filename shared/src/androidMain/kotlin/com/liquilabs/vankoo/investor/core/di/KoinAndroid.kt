@@ -2,6 +2,8 @@ package com.liquilabs.vankoo.investor.core.di
 
 import android.content.Context
 import com.liquilabs.vankoo.investor.core.config.AppConfig
+import com.liquilabs.vankoo.investor.core.platform.AndroidUrlOpener
+import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.DATA_STORE_FILE_NAME
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
 import org.koin.android.ext.koin.androidApplication
@@ -10,7 +12,8 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformModule: Module = module {
-    single { AppConfig(apiBaseUrl = API_BASE_URL) }
+    single { AppConfig(apiBaseUrl = API_BASE_URL, financeBaseUrl = FINANCE_BASE_URL) }
+    single<UrlOpener> { AndroidUrlOpener(androidApplication()) }
 
     single {
         val context: Context = androidApplication()
@@ -27,6 +30,9 @@ actual val platformModule: Module = module {
  * a build field.
  */
 private const val API_BASE_URL = "http://10.0.2.2:8080"
+
+/** Finance straight from the IDE, until the gateway routes it. See AppConfig. */
+private const val FINANCE_BASE_URL = "http://10.0.2.2:8083"
 
 /**
  * Entry point for the Android app module.

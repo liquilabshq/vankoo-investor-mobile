@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.liquilabs.vankoo.investor.core.config.AppConfig
 import com.liquilabs.vankoo.investor.core.network.AuthTokenSource
+import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
 import com.liquilabs.vankoo.investor.iam.application.RequestPasswordReset
@@ -60,7 +61,8 @@ class KoinGraphTest {
     }
 
     private val testPlatformModule = module {
-        single { AppConfig(apiBaseUrl = "http://localhost") }
+        single { AppConfig(apiBaseUrl = "http://localhost", financeBaseUrl = "http://localhost/finance") }
+        single<UrlOpener> { UrlOpener { false } }
         // Never opened: DataStore does not touch the file until something reads it.
         single { createVankooDataStore { "build/koin-graph-test.preferences_pb" } }
     }
