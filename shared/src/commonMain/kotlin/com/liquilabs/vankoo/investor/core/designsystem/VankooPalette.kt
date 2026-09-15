@@ -92,6 +92,11 @@ internal object VankooPalette {
     val black = Color(0xFF000000)
     val transparent = Color.Transparent
 
+    // Foregrounds for the fixed navy panel. Not steps of any ramp: they were tuned
+    // against navy/800..950 in Figma and sit outside the ramps on purpose.
+    val panelFgMuted = Color(0xFFC3CDD8)
+    val panelFgPositive = Color(0xFF7DDBB7)
+
     // Navy-tinted shadows: pure black dirties a blue-leaning surface.
     val shadow08 = Color(0x14092C4C)
     val shadow12 = Color(0x1F092C4C)

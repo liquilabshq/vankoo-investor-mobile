@@ -1,0 +1,57 @@
+<resources>
+    <!-- Wallet -->
+    <string name="wallet_title">Wallet</string>
+    <string name="wallet_available_label">Available to invest</string>
+    <string name="wallet_available_caption">ready to use</string>
+    <string name="wallet_available_caption_empty">no balance yet</string>
+    <string name="wallet_top_up">Top up</string>
+    <string name="wallet_movements_title">Activity</string>
+    <string name="wallet_movements_more">See more activity</string>
+    <string name="wallet_retry">Try again</string>
+    <string name="wallet_empty_title">Top up to get started</string>
+    <string name="wallet_empty_body">With a balance in your wallet you can invest in any invoice on the market. The minimum per invoice is S/ 500.</string>
+
+    <!-- Movement kinds, from the Wallet contract -->
+    <string name="finance_movement_top_up">Top-up</string>
+    <string name="finance_movement_investment">Investment</string>
+    <string name="finance_movement_withdrawal">Withdrawal</string>
+    <string name="finance_movement_commission">Fee</string>
+    <string name="finance_movement_other">Movement</string>
+
+    <!-- Top up -->
+    <string name="top_up_title">How much do you want to add?</string>
+    <string name="top_up_title_short">Top up</string>
+    <string name="top_up_current_balance">Current balance: %1$s</string>
+    <string name="top_up_stripe_note">Stripe processes the charge. Vankoo does not store your card.</string>
+    <string name="top_up_submit">Top up</string>
+    <string name="top_up_submit_amount">Top up %1$s</string>
+
+    <!-- Confirm with your bank -->
+    <string name="top_up_pending_title">Confirm with your bank</string>
+    <string name="top_up_pending_label">You are adding</string>
+    <string name="top_up_pending_balance_label">Your balance now</string>
+    <string name="top_up_pending_body">Your bank needs to confirm this payment. We will take you to their page and bring you back here.</string>
+    <string name="top_up_pending_go_to_bank">Go to the bank</string>
+    <string name="top_up_pending_preparing">Preparing the payment…</string>
+    <string name="top_up_pending_cancel">Cancel the top-up</string>
+    <string name="top_up_pending_no_browser">We could not find a browser to open the bank’s page.</string>
+
+    <!-- Top-up failed -->
+    <string name="top_up_failed_title">The top-up did not go through</string>
+    <string name="top_up_failed_amount">Amount</string>
+    <string name="top_up_failed_date">Date</string>
+    <string name="top_up_failed_balance_unchanged">Your balance did not change</string>
+    <string name="top_up_failed_retry">Try again</string>
+
+    <!-- Reasons, normalised by Finance to five -->
+    <string name="finance_failure_declined_title">Your bank declined the payment</string>
+    <string name="finance_failure_declined_body">It may be the card’s limit or a restriction from the bank. Try another card or talk to them.</string>
+    <string name="finance_failure_expired_title">The payment expired</string>
+    <string name="finance_failure_expired_body">Too much time passed without completing the payment. Try again whenever you like.</string>
+    <string name="finance_failure_invalid_method_title">The card is not valid</string>
+    <string name="finance_failure_invalid_method_body">Check the card details or try another one.</string>
+    <string name="finance_failure_provider_title">The payment processor failed</string>
+    <string name="finance_failure_provider_body">It was not you or your bank. Try again in a few minutes.</string>
+    <string name="finance_failure_unknown_title">We could not complete the payment</string>
+    <string name="finance_failure_unknown_body">Your balance did not change. You can try again.</string>
+</resources>

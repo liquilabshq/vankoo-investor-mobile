@@ -9,5 +9,14 @@ package com.liquilabs.vankoo.investor.core.config
  * Koin, which already exists and works on both platforms.
  */
 data class AppConfig(
+    /** The gateway. Every service is reached through it by its prefix — `/iam`, … */
     val apiBaseUrl: String,
+    /**
+     * Where Finance answers, origin and prefix included.
+     *
+     * Provisional. The gateway has no route to Finance yet (Trello #52/#53), so this
+     * points at the service itself and the app carries the token it will ignore. The
+     * day the route lands this becomes `"$apiBaseUrl/finance"` and nothing else moves.
+     */
+    val financeBaseUrl: String,
 )

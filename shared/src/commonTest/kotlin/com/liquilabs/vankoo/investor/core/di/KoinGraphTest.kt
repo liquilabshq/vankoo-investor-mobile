@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.liquilabs.vankoo.investor.core.config.AppConfig
 import com.liquilabs.vankoo.investor.core.network.AuthTokenSource
+import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
 import com.liquilabs.vankoo.investor.iam.application.RequestPasswordReset
@@ -14,6 +15,13 @@ import com.liquilabs.vankoo.investor.iam.application.SignUp
 import com.liquilabs.vankoo.investor.iam.domain.repository.AuthRepository
 import com.liquilabs.vankoo.investor.iam.domain.repository.SessionStore
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
+import com.liquilabs.vankoo.investor.finance.application.GetDeposit
+import com.liquilabs.vankoo.investor.finance.application.GetWallet
+import com.liquilabs.vankoo.investor.finance.application.GetWalletMovements
+import com.liquilabs.vankoo.investor.finance.application.InitiateDeposit
+import com.liquilabs.vankoo.investor.finance.domain.repository.DepositRepository
+import com.liquilabs.vankoo.investor.finance.domain.repository.WalletRepository
+import com.liquilabs.vankoo.investor.finance.infrastructure.FinanceApi
 import io.ktor.client.HttpClient
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -57,10 +65,18 @@ class KoinGraphTest {
         koin.get<ResetPassword>()
         koin.get<SignOut>()
         koin.get<ObserveSession>()
+        koin.get<FinanceApi>()
+        koin.get<WalletRepository>()
+        koin.get<DepositRepository>()
+        koin.get<GetWallet>()
+        koin.get<GetWalletMovements>()
+        koin.get<InitiateDeposit>()
+        koin.get<GetDeposit>()
     }
 
     private val testPlatformModule = module {
-        single { AppConfig(apiBaseUrl = "http://localhost") }
+        single { AppConfig(apiBaseUrl = "http://localhost", financeBaseUrl = "http://localhost/finance") }
+        single<UrlOpener> { UrlOpener { false } }
         // Never opened: DataStore does not touch the file until something reads it.
         single { createVankooDataStore { "build/koin-graph-test.preferences_pb" } }
     }
