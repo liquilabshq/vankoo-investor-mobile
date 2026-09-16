@@ -44,7 +44,9 @@ import vankoo.shared.generated.resources.wallet_title
  * «No se pudo recargar» — `MK · Recargar · No se pudo`.
  *
  * The notice's wording follows Finance's normalised reason, so a card that expired
- * is not told it was declined. Two rows of the mockup are missing on purpose: the
+ * is not told it was declined — and it reads `Deposit.outcomeReason`, because an
+ * expired session comes as CANCELLED with the reason in `cancellationReason`, not in
+ * `failureReason`. Two rows of the mockup are missing on purpose: the
  * card («Visa ···· 4242»), which Vankoo never sees, and the second button («Usar
  * otra tarjeta»), because the card is chosen on Stripe's page and both buttons would
  * lead to the same place. One button, one meaning.
@@ -91,8 +93,8 @@ fun TopUpFailedScreen(
 
             if (deposit != null) {
                 VankooNotice(
-                    title = stringResource(deposit.failureReason.titleResource()),
-                    text = stringResource(deposit.failureReason.bodyResource()),
+                    title = stringResource(deposit.outcomeReason.titleResource()),
+                    text = stringResource(deposit.outcomeReason.bodyResource()),
                 )
 
                 VankooCard {

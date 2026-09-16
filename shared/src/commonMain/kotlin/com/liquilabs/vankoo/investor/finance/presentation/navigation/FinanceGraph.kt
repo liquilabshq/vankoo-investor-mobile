@@ -50,7 +50,7 @@ fun NavGraphBuilder.financeGraph(navController: NavHostController) {
                         popUpTo<TopUpPendingRoute> { inclusive = true }
                     }
                 },
-                onCancelled = { navController.backToWallet() },
+                onLeave = { navController.backToWallet() },
             )
         }
 

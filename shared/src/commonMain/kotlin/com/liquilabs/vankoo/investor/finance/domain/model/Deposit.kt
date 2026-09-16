@@ -20,6 +20,8 @@ data class Deposit(
     val status: DepositStatus,
     val actionUrl: String?,
     val failureReason: DepositFailureReason?,
+    /** Why a CANCELLED deposit was cancelled; Finance reports it apart from a failure. */
+    val cancellationReason: DepositFailureReason?,
     val createdAt: Instant?,
     val updatedAt: Instant?,
 ) {
@@ -28,6 +30,17 @@ data class Deposit(
 
     val succeeded: Boolean
         get() = status == DepositStatus.SUCCEEDED
+
+    /**
+     * Why the top-up did not go through, whichever field Finance used.
+     *
+     * A declined charge arrives as [failureReason] on a FAILED deposit; an expired
+     * Stripe session arrives as [cancellationReason] on a CANCELLED one, with
+     * [failureReason] null. The failure screen wants the reason regardless of which
+     * door it came through, so it reads this and not either field.
+     */
+    val outcomeReason: DepositFailureReason?
+        get() = failureReason ?: cancellationReason
 }
 
 enum class DepositStatus(val isTerminal: Boolean) {

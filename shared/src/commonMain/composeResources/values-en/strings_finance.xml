@@ -26,15 +26,21 @@
     <string name="top_up_submit">Top up</string>
     <string name="top_up_submit_amount">Top up %1$s</string>
 
-    <!-- Confirm with your bank -->
-    <string name="top_up_pending_title">Confirm with your bank</string>
+    <!-- Secure payment (the wait while Stripe charges) -->
+    <string name="top_up_pending_title">Secure payment</string>
     <string name="top_up_pending_label">You are adding</string>
     <string name="top_up_pending_balance_label">Your balance now</string>
-    <string name="top_up_pending_body">Your bank needs to confirm this payment. We will take you to their page and bring you back here.</string>
-    <string name="top_up_pending_go_to_bank">Go to the bank</string>
-    <string name="top_up_pending_preparing">Preparing the payment…</string>
-    <string name="top_up_pending_cancel">Cancel the top-up</string>
-    <string name="top_up_pending_no_browser">We could not find a browser to open the bank’s page.</string>
+    <string name="top_up_pending_preparing">Preparing your secure payment…</string>
+    <string name="top_up_pending_opening">Opening the payment page…</string>
+    <string name="top_up_pending_unpaid_title">You did not complete the payment</string>
+    <string name="top_up_pending_unpaid_body">Nothing has been charged. You can go back to the payment page whenever you like.</string>
+    <string name="top_up_pending_resume">Back to payment</string>
+    <string name="top_up_pending_confirming_title">Confirming your payment with Stripe…</string>
+    <string name="top_up_pending_confirming_body">This takes a few seconds. Your balance will update on its own.</string>
+    <string name="top_up_pending_trust">Payment processed by Stripe. Vankoo never sees or stores your card.</string>
+    <string name="top_up_pending_leave">Leave without paying</string>
+    <string name="top_up_pending_back_to_wallet">Back to Wallet</string>
+    <string name="top_up_pending_no_browser">We could not find a browser to open the payment page.</string>
 
     <!-- Top-up failed -->
     <string name="top_up_failed_title">The top-up did not go through</string>
