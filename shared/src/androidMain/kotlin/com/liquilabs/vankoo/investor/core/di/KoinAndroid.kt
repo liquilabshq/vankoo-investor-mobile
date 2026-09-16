@@ -3,6 +3,7 @@ package com.liquilabs.vankoo.investor.core.di
 import android.content.Context
 import com.liquilabs.vankoo.investor.core.config.AppConfig
 import com.liquilabs.vankoo.investor.core.platform.AndroidUrlOpener
+import com.liquilabs.vankoo.investor.core.platform.CurrentActivity
 import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.DATA_STORE_FILE_NAME
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
@@ -13,7 +14,12 @@ import org.koin.dsl.module
 
 actual val platformModule: Module = module {
     single { AppConfig(apiBaseUrl = API_BASE_URL, financeBaseUrl = FINANCE_BASE_URL) }
-    single<UrlOpener> { AndroidUrlOpener(androidApplication()) }
+
+    // One instance, shared: VankooAppHost writes the activity into it while its
+    // content is composed and the opener reads it when a Custom Tab is launched. A
+    // factory would hand each of them its own and the opener would always read null.
+    single { CurrentActivity() }
+    single<UrlOpener> { AndroidUrlOpener(androidApplication(), get()) }
 
     single {
         val context: Context = androidApplication()
