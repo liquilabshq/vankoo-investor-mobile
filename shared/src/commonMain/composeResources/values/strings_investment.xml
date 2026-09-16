@@ -1,5 +1,6 @@
 <resources>
     <!-- Mercado -->
+    <string name="market_title">Mercado</string>
     <string name="market_filter_all">Todas</string>
     <string name="market_filter_green">Verdes</string>
     <string name="market_filter_closing_soon">Vencen pronto</string>

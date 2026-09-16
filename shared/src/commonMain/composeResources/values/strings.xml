@@ -15,7 +15,6 @@
     <string name="tab_profile">Perfil</string>
 
     <!-- Secciones aún sin pantalla. Provisional: nadie diseñó este texto. -->
-    <string name="market_title">Mercado</string>
     <string name="profile_title">Mi perfil</string>
     <string name="placeholder_title">Todavía en construcción</string>
     <string name="placeholder_body">Esta sección llegará en una próxima versión de la app.</string>

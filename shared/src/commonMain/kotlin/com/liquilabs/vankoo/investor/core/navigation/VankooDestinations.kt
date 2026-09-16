@@ -14,9 +14,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeRoute
 
-@Serializable
-data object MarketRoute
-
 /**
  * The investment context's nested graph, not a screen.
  *
