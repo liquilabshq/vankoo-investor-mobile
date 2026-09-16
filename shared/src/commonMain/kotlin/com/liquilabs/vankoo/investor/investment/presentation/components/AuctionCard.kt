@@ -22,9 +22,9 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import vankoo.shared.generated.resources.Res
 import vankoo.shared.generated.resources.auction_days_to_maturity
-import vankoo.shared.generated.resources.auction_discount
 import vankoo.shared.generated.resources.auction_discount_pending
 import vankoo.shared.generated.resources.auction_funding_summary
+import vankoo.shared.generated.resources.auction_tea
 
 /**
  * One row of the market, as the Figma `tarjeta` in the Inversión section.
@@ -100,12 +100,20 @@ fun AuctionCard(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                // An auction with no accepted quote has no rate to show. It can only
-                // be one the projection has not caught up with, since publishing is
-                // what accepting a quote does, so the copy says "not set yet" rather
-                // than inventing a zero.
-                text = auction.termRatePct
-                    ?.let { stringResource(Res.string.auction_discount, PercentFormat.format(it)) }
+                // PENDING DESIGN. The mockup prints the term discount here — «4,2 % de
+                // descuento» — and this shows the annualised rate instead. The card has
+                // room for one figure and the term rate is the one that cannot be
+                // compared: 8.1 % over 201 days and 2.4 % over 76 are 15 % and 12 % a
+                // year, so a market sorted by eye on the term rate rewards the worse
+                // auction. The detail screen still prints both and explains the link.
+                // Swapping this back is one string away if the design says otherwise.
+                //
+                // An auction with no accepted quote has no rate at all. It can only be
+                // one the projection has not caught up with, since publishing is what
+                // accepting a quote does, so the copy says "not set yet" rather than
+                // inventing a zero.
+                text = auction.teaPct
+                    ?.let { stringResource(Res.string.auction_tea, PercentFormat.format(it)) }
                     ?: stringResource(Res.string.auction_discount_pending),
                 style = type.captionStrong,
                 color = colors.textPrimary,

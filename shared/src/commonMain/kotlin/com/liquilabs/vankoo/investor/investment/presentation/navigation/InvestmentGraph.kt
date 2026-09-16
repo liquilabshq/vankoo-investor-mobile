@@ -5,7 +5,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
+import com.liquilabs.vankoo.investor.core.navigation.FinanceSection
 import com.liquilabs.vankoo.investor.core.navigation.MarketSection
+import com.liquilabs.vankoo.investor.investment.presentation.confirm.ConfirmInvestmentScreen
 import com.liquilabs.vankoo.investor.investment.presentation.detail.AuctionDetailScreen
 import com.liquilabs.vankoo.investor.investment.presentation.market.MarketScreen
 
@@ -29,6 +31,22 @@ fun NavGraphBuilder.investmentGraph(navController: NavHostController) {
             AuctionDetailScreen(
                 auctionId = entry.toRoute<AuctionDetailRoute>().auctionId,
                 onBack = { navController.popBackStack() },
+                onInvest = { auctionId -> navController.navigate(ConfirmInvestmentRoute(auctionId)) },
+            )
+        }
+
+        composable<ConfirmInvestmentRoute> { entry ->
+            ConfirmInvestmentScreen(
+                auctionId = entry.toRoute<ConfirmInvestmentRoute>().auctionId,
+                onBack = { navController.popBackStack() },
+                // The wallet, not the top-up form: reaching TopUpRoute would mean this
+                // context importing finance's destinations, and the wallet is one tap
+                // from «Recargar» anyway. The tab bar keeps its own back stack, so the
+                // half-filled form is still here on the way back.
+                onTopUp = { navController.navigate(FinanceSection) },
+                // Nothing to come back to: the partition is bought and the detail
+                // behind is stale by exactly that amount.
+                onDone = { navController.popBackStack<MarketplaceRoute>(inclusive = false) },
             )
         }
     }
