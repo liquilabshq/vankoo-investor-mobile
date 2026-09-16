@@ -9,6 +9,7 @@ import com.liquilabs.vankoo.investor.finance.domain.repository.WalletRepository
 import com.liquilabs.vankoo.investor.finance.infrastructure.FinanceApi
 import com.liquilabs.vankoo.investor.finance.infrastructure.HttpDepositRepository
 import com.liquilabs.vankoo.investor.finance.infrastructure.HttpWalletRepository
+import com.liquilabs.vankoo.investor.finance.presentation.topup.ProviderReturnSignal
 import com.liquilabs.vankoo.investor.finance.presentation.topup.TopUpFailedViewModel
 import com.liquilabs.vankoo.investor.finance.presentation.topup.TopUpPendingViewModel
 import com.liquilabs.vankoo.investor.finance.presentation.topup.TopUpViewModel
@@ -35,12 +36,16 @@ val financeModule = module {
     factory { InitiateDeposit(get()) }
     factory { GetDeposit(get()) }
 
+    // One for the whole process: the platform writes it from the return link, the
+    // waiting screen reads it. See ProviderReturnSignal for why it is not a flow.
+    single { ProviderReturnSignal() }
+
     viewModelOf(::WalletViewModel)
     viewModel { (initialAmountMinor: Long?) ->
         TopUpViewModel(initialAmountMinor, get(), get(), get())
     }
     viewModel { (depositId: String) ->
-        TopUpPendingViewModel(depositId, get(), get(), get(), get())
+        TopUpPendingViewModel(depositId, get(), get(), get(), get(), get())
     }
     viewModel { (depositId: String) ->
         TopUpFailedViewModel(depositId, get(), get(), get())

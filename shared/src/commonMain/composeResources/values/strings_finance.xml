@@ -26,15 +26,21 @@
     <string name="top_up_submit">Recargar</string>
     <string name="top_up_submit_amount">Recargar %1$s</string>
 
-    <!-- Confirma con tu banco -->
-    <string name="top_up_pending_title">Confirma con tu banco</string>
+    <!-- Pago seguro (la espera mientras Stripe cobra) -->
+    <string name="top_up_pending_title">Pago seguro</string>
     <string name="top_up_pending_label">Estás recargando</string>
     <string name="top_up_pending_balance_label">Tu saldo ahora</string>
-    <string name="top_up_pending_body">Tu banco necesita confirmar este pago. Te llevamos a su página y vuelves aquí solo.</string>
-    <string name="top_up_pending_go_to_bank">Ir al banco</string>
-    <string name="top_up_pending_preparing">Preparando el pago…</string>
-    <string name="top_up_pending_cancel">Cancelar la recarga</string>
-    <string name="top_up_pending_no_browser">No encontramos un navegador para abrir la página del banco.</string>
+    <string name="top_up_pending_preparing">Preparando tu pago seguro…</string>
+    <string name="top_up_pending_opening">Abriendo la página de pago…</string>
+    <string name="top_up_pending_unpaid_title">No completaste el pago</string>
+    <string name="top_up_pending_unpaid_body">No se te ha cobrado nada. Puedes volver a la página de pago cuando quieras.</string>
+    <string name="top_up_pending_resume">Volver al pago</string>
+    <string name="top_up_pending_confirming_title">Confirmando tu pago con Stripe…</string>
+    <string name="top_up_pending_confirming_body">Esto toma unos segundos. Tu saldo se actualizará solo.</string>
+    <string name="top_up_pending_trust">Pago procesado por Stripe. Vankoo no ve ni guarda tu tarjeta.</string>
+    <string name="top_up_pending_leave">Salir sin pagar</string>
+    <string name="top_up_pending_back_to_wallet">Volver a Billetera</string>
+    <string name="top_up_pending_no_browser">No encontramos un navegador para abrir la página de pago.</string>
 
     <!-- No se pudo recargar -->
     <string name="top_up_failed_title">No se pudo recargar</string>

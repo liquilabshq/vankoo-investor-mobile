@@ -85,6 +85,10 @@ kotlin {
             // Ktor for Android
             implementation(libs.ktor.client.okhttp)
             implementation(libs.koin.android)
+            // Chrome Custom Tabs: Stripe's checkout as a sheet over the app, not the browser
+            implementation(libs.androidx.browser)
+            // LocalActivity, so the opener can launch the sheet in our own task
+            implementation(libs.androidx.activity.compose)
         }
         iosMain.dependencies {
             // Ktor for iOS

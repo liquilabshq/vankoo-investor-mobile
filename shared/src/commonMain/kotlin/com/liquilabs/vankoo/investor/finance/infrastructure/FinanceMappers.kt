@@ -55,12 +55,15 @@ internal fun DepositResponseDto.toDomain(): Deposit = Deposit(
     amount = Money(amountMinor, currency.toCurrency()),
     status = DepositStatus.entries.firstOrNull { it.name == status } ?: DepositStatus.UNKNOWN,
     actionUrl = actionUrl,
-    failureReason = failureReason?.let { reason ->
-        DepositFailureReason.entries.firstOrNull { it.name == reason } ?: DepositFailureReason.UNKNOWN
-    },
+    failureReason = failureReason?.toFailureReason(),
+    cancellationReason = cancellationReason?.toFailureReason(),
     createdAt = createdAt?.let(::parseInstantOrNull),
     updatedAt = updatedAt?.let(::parseInstantOrNull),
 )
+
+/** Both reason fields share Finance's five normalised values, so one reading serves them. */
+private fun String.toFailureReason(): DepositFailureReason =
+    DepositFailureReason.entries.firstOrNull { it.name == this } ?: DepositFailureReason.UNKNOWN
 
 /**
  * Finance always sends PEN or USD, so an unknown code here is a bug on one side or
