@@ -1,8 +1,13 @@
 package com.liquilabs.vankoo.investor.finance.infrastructure
 
+import com.liquilabs.vankoo.investor.finance.domain.model.Currency
+import com.liquilabs.vankoo.investor.finance.domain.model.DebitReason
 import com.liquilabs.vankoo.investor.finance.domain.model.DepositFailureReason
 import com.liquilabs.vankoo.investor.finance.domain.model.DepositStatus
+import com.liquilabs.vankoo.investor.finance.domain.model.Money
 import com.liquilabs.vankoo.investor.finance.infrastructure.dto.DepositResponseDto
+import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletDebitResponseDto
+import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletMovementDto
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -69,6 +74,51 @@ class FinanceMappersTest {
 
         assertEquals(DepositStatus.UNKNOWN, deposit.status)
     }
+
+    // The 201 of POST .../wallets/PEN/debits, as Finance answered it end to end.
+    @Test
+    fun aDebitKeepsItsIdAndReason() {
+        val debit = WalletDebitResponseDto(
+            debitId = "01a0aac5-73f1-70ae-8fa9-7b18e412717a",
+            walletId = "a74adfa0-3de7-5757-ae85-14078f1b3a41",
+            accountId = "01a0a7b7-107c-7a5b-8ad2-b68d066a294f",
+            currency = "PEN",
+            amountMinor = 5_000,
+            reason = "INVERSION",
+        ).toDomain()
+
+        assertEquals("01a0aac5-73f1-70ae-8fa9-7b18e412717a", debit.id)
+        assertEquals(Money(5_000, Currency.PEN), debit.amount)
+        assertEquals(DebitReason.INVERSION, debit.reason)
+    }
+
+    // A movement row for that debit carries the same id; a top-up row carries none.
+    @Test
+    fun aDebitMovementCarriesItsDebitIdAndATopUpDoesNot() {
+        val debit = movementDto(type = "INVERSION", direction = "DEBIT",
+            debitId = "01a0aac5-73f1-70ae-8fa9-7b18e412717a").toDomain()
+        val topUp = movementDto(type = "RECARGA", direction = "CREDIT",
+            sourceDepositId = "01a0a805-1dfc-738e-b99c-e01fd6f0f83a").toDomain()
+
+        assertEquals("01a0aac5-73f1-70ae-8fa9-7b18e412717a", debit.debitId)
+        assertEquals(-5_000L, debit.signedAmountMinor)
+        assertNull(topUp.debitId)
+    }
+
+    private fun movementDto(
+        type: String,
+        direction: String,
+        sourceDepositId: String? = null,
+        debitId: String? = null,
+    ) = WalletMovementDto(
+        type = type,
+        direction = direction,
+        amountMinor = 5_000,
+        currency = "PEN",
+        sourceDepositId = sourceDepositId,
+        debitId = debitId,
+        occurredAt = "2026-09-16T15:11:02.234Z",
+    )
 
     private fun dto(
         status: String,

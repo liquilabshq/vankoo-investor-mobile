@@ -18,6 +18,9 @@
     <string name="finance_movement_commission">Comisión</string>
     <string name="finance_movement_other">Movimiento</string>
 
+    <!-- Errores con code de Finance (problem+json) -->
+    <string name="finance_error_insufficient_balance">Tu saldo no alcanza para este monto.</string>
+
     <!-- Recargar -->
     <string name="top_up_title">¿Cuánto quieres recargar?</string>
     <string name="top_up_title_short">Recargar</string>

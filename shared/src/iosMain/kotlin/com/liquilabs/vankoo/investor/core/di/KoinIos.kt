@@ -14,7 +14,7 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
 
 actual val platformModule: Module = module {
-    single { AppConfig(apiBaseUrl = API_BASE_URL, financeBaseUrl = FINANCE_BASE_URL) }
+    single { AppConfig(apiBaseUrl = API_BASE_URL) }
     single<UrlOpener> { IosUrlOpener() }
 
     single { createVankooDataStore(::dataStorePath) }
@@ -44,9 +44,6 @@ private fun dataStorePath(): String {
  * to the Xcode project, not to this file.
  */
 private const val API_BASE_URL = "http://localhost:8080"
-
-/** Finance straight from the IDE, until the gateway routes it. See AppConfig. */
-private const val FINANCE_BASE_URL = "http://localhost:8083"
 
 /**
  * Entry point for the iOS app, called once from `iOSApp.swift`.

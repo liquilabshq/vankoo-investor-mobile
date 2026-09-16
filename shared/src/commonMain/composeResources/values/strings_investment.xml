@@ -83,9 +83,11 @@
     <string name="confirm_submit">Confirmar inversión</string>
     <string name="confirm_top_up">Recargar la billetera</string>
     <string name="confirm_use_affordable">Invertir %1$s en su lugar</string>
-    <!-- Mientras Investment no debite la billetera al invertir. -->
-    <string name="confirm_no_debit_notice">Tu saldo no bajará: todavía no conectamos la inversión con la billetera.</string>
     <string name="confirm_closed">Esta subasta ya no admite inversiones.</string>
+
+    <!-- Errores al confirmar: el débito de la billetera y lo que pasa si la inversión no entra -->
+    <string name="investment_error_insufficient_balance">Tu saldo ya no alcanza para este monto. Recarga o invierte menos.</string>
+    <string name="investment_error_debited_not_invested">Tu saldo bajó, pero la inversión no quedó registrada. Vuelve a intentar con este mismo monto; si el problema sigue, escríbenos.</string>
 
     <!-- Confirmar · Hecho -->
     <string name="confirm_done_title">Listo, ya inviertes</string>

@@ -1,5 +1,6 @@
 package com.liquilabs.vankoo.investor.finance
 
+import com.liquilabs.vankoo.investor.finance.application.DebitWallet
 import com.liquilabs.vankoo.investor.finance.application.GetDeposit
 import com.liquilabs.vankoo.investor.finance.application.GetWallet
 import com.liquilabs.vankoo.investor.finance.application.GetWalletMovements
@@ -27,7 +28,7 @@ import org.koin.dsl.module
  * from a dependency.
  */
 val financeModule = module {
-    single { FinanceApi(client = get(), config = get()) }
+    single { FinanceApi(client = get()) }
     single<WalletRepository> { HttpWalletRepository(get()) }
     single<DepositRepository> { HttpDepositRepository(get()) }
 
@@ -35,6 +36,7 @@ val financeModule = module {
     factory { GetWalletMovements(get()) }
     factory { InitiateDeposit(get()) }
     factory { GetDeposit(get()) }
+    factory { DebitWallet(get()) }
 
     // One for the whole process: the platform writes it from the return link, the
     // waiting screen reads it. See ProviderReturnSignal for why it is not a flow.

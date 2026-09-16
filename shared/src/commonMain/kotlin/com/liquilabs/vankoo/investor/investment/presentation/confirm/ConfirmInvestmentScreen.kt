@@ -58,7 +58,6 @@ import vankoo.shared.generated.resources.confirm_done_expected_date
 import vankoo.shared.generated.resources.confirm_done_title
 import vankoo.shared.generated.resources.confirm_expected_return
 import vankoo.shared.generated.resources.confirm_minimum
-import vankoo.shared.generated.resources.confirm_no_debit_notice
 import vankoo.shared.generated.resources.confirm_participation
 import vankoo.shared.generated.resources.confirm_participation_value
 import vankoo.shared.generated.resources.confirm_shortfall
@@ -77,10 +76,12 @@ import vankoo.shared.generated.resources.confirm_use_affordable
  * lines `Auction.addInvestment` runs on the other side. They are an estimate until the
  * service answers, and «Hecho» prints what it actually granted.
  *
- * **Pending backend.** Confirming does not move the wallet. Investment never calls
- * Finance, so the balance above stays where it was and the same soles can be invested
- * again on the next auction. The screen says so rather than pretending, and the
- * «Disponible» line is a courtesy, not a limit anyone enforces.
+ * Confirming moves the wallet: the amount is debited before the share is bought (see
+ * `InvestInAuction`), so «Disponible» is a real limit and «Saldo insuficiente» has a
+ * server-side twin for the race the screen cannot see. The one outcome that gets its
+ * own wording is the money leaving and the share not arriving — the field freezes on
+ * that amount and the notice asks for a retry, because only a retry with the same
+ * amount can finish what the first tap started.
  */
 @Composable
 fun ConfirmInvestmentScreen(
@@ -177,7 +178,10 @@ private fun ColumnScope.FormBody(
             onValueChange = onAmountChange,
             currencySymbol = symbol,
             isError = state.shortfallMinor != null || state.belowMinimum || state.aboveAuction,
-            enabled = !state.submitting,
+            // Frozen while a debit for this amount waits on its share: the view model
+            // would drop the keystroke anyway, and a field that looks live but is not
+            // would be worse than one that says so.
+            enabled = !state.submitting && !state.awaitsRetryOfDebitedAmount,
         )
 
         // The two ends of the field: what there is to spend, and the first rule that
@@ -247,14 +251,6 @@ private fun ColumnScope.FormBody(
         )
 
         state.error?.let { VankooNotice(text = it.investmentMessage()) }
-
-        // PENDING BACKEND, and said out loud because the alternative is a screen that
-        // quietly lies: it takes the money and leaves the balance untouched.
-        Text(
-            text = stringResource(Res.string.confirm_no_debit_notice),
-            style = type.caption,
-            color = colors.textMuted,
-        )
 
         if (state.shortfallMinor != null) {
             VankooButton(
