@@ -51,4 +51,6 @@
     </string-array>
     <!-- day, month, year, time -->
     <string name="date_long_format">%2$s %1$s, %3$s, %4$s</string>
+    <!-- day, month, year -->
+    <string name="date_long_date_format">%2$s %1$s, %3$s</string>
 </resources>
