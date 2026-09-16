@@ -4,10 +4,14 @@ import com.liquilabs.vankoo.investor.core.network.safeApiCall
 import com.liquilabs.vankoo.investor.core.result.AppResult
 import com.liquilabs.vankoo.investor.investment.domain.model.InvestmentFailure
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.AuctionDetailsDto
+import com.liquilabs.vankoo.investor.investment.infrastructure.dto.CreateInvestmentRequestDto
+import com.liquilabs.vankoo.investor.investment.infrastructure.dto.InvestmentResponseDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.MarketplacePageDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 
 /**
  * The Investment service, as this app reaches it.
@@ -48,6 +52,19 @@ class InvestmentApi(private val client: HttpClient) {
     suspend fun getAuction(auctionId: String): AppResult<AuctionDetailsDto> =
         safeApiCall(InvestmentFailure::fromCode) {
             client.get("$AUCTIONS_PATH/$auctionId")
+        }
+
+    /**
+     * Buys a share. 201 with the partition, or 400/409 with `{"message": ...}` when
+     * the auction turns it down — below the minimum, past what is left to fund, or an
+     * auction that stopped accepting money while the screen was open.
+     */
+    suspend fun createInvestment(
+        auctionId: String,
+        request: CreateInvestmentRequestDto,
+    ): AppResult<InvestmentResponseDto> =
+        safeApiCall(InvestmentFailure::fromCode) {
+            client.post("$AUCTIONS_PATH/$auctionId/investments") { setBody(request) }
         }
 
     private companion object {

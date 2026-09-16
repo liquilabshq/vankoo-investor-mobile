@@ -66,7 +66,17 @@ data class MarketplaceAuction(
     val progressPct: Double,
     /** The investor's return over the term, in percentage points. Null before a quote. */
     val termRatePct: Double?,
+    /**
+     * The same return annualised — the TEA — in percentage points. Null before a quote.
+     *
+     * It is what makes two auctions comparable: 8.1 % over 201 days and 2.4 % over 76
+     * are 15 % and 12 % a year, and a screen that shows only the term rate invites
+     * picking the worse one.
+     */
+    val teaPct: Double?,
     val daysToMaturity: Int,
+    /** Days the quote priced, which is not the same as the days left to maturity. */
+    val termDays: Int,
     val riskGrade: RiskGrade,
     val status: AuctionStatus,
     val dueDate: LocalDate,
@@ -146,6 +156,8 @@ data class FinancialQuote(
     val fundingTarget: Money,
     val investorGrossProfit: Money,
     val investorTermRatePct: Double,
+    /** The same rate annualised. See [MarketplaceAuction.teaPct]. */
+    val investorTeaPct: Double,
     val platformFeeTotal: Money,
     val platformMonthlyFeeRatePct: Double,
     val mypeAdvance: Money,

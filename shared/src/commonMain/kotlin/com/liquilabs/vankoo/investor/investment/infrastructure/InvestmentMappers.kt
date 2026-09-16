@@ -5,11 +5,14 @@ import com.liquilabs.vankoo.investor.investment.domain.model.AuctionStatus
 import com.liquilabs.vankoo.investor.investment.domain.model.Currency
 import com.liquilabs.vankoo.investor.investment.domain.model.FinancialQuote
 import com.liquilabs.vankoo.investor.investment.domain.model.MarketplaceAuction
+import com.liquilabs.vankoo.investor.investment.domain.model.Investment
 import com.liquilabs.vankoo.investor.investment.domain.model.MarketplacePage
 import com.liquilabs.vankoo.investor.investment.domain.model.Money
+import com.liquilabs.vankoo.investor.investment.domain.model.PartitionStatus
 import com.liquilabs.vankoo.investor.investment.domain.model.RiskGrade
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.AuctionDetailsDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.FinancialQuoteDto
+import com.liquilabs.vankoo.investor.investment.infrastructure.dto.InvestmentResponseDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.MarketplaceAuctionDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.MarketplacePageDto
 import kotlinx.datetime.LocalDate
@@ -44,9 +47,11 @@ internal fun MarketplaceAuctionDto.toDomain(): MarketplaceAuction {
         available = Money(availableAmount, money),
         progressPct = progressPct,
         termRatePct = investorTermRatePct,
+        teaPct = investorTeaPct,
         // The service already clamps this at zero and sends it as a long; nothing
         // here is going to be more than a few hundred days out.
         daysToMaturity = daysToMaturity.coerceIn(0, Int.MAX_VALUE.toLong()).toInt(),
+        termDays = quotedTermDays,
         riskGrade = riskGrade.toRiskGrade(),
         status = status.toAuctionStatus(),
         dueDate = LocalDate.parse(dueDate),
@@ -83,10 +88,35 @@ internal fun FinancialQuoteDto.toDomain(): FinancialQuote {
         fundingTarget = Money(fundingTarget, money),
         investorGrossProfit = Money(investorGrossProfit, money),
         investorTermRatePct = investorTermRatePct,
+        investorTeaPct = investorTeaPct,
         platformFeeTotal = Money(platformFeeTotal, money),
         platformMonthlyFeeRatePct = platformMonthlyFeeRatePct,
         mypeAdvance = Money(mypeAdvance, money),
     )
+}
+
+@OptIn(ExperimentalTime::class)
+internal fun InvestmentResponseDto.toDomain(): Investment {
+    val money = currency.toCurrency()
+    return Investment(
+        partitionId = partitionId,
+        auctionId = auctionId,
+        amount = Money(amount, money),
+        participationPct = participationPct,
+        expectedReturn = Money(expectedMaturityAmount, money),
+        expectedProfit = Money(expectedGrossProfit, money),
+        returnRatePct = returnRatePct,
+        status = status.toPartitionStatus(),
+        purchasedAt = purchasedAt?.let(::parseInstantOrNull),
+    )
+}
+
+private fun String?.toPartitionStatus(): PartitionStatus = when (this) {
+    "ACTIVE" -> PartitionStatus.Active
+    "PAID" -> PartitionStatus.Paid
+    "DEFAULTED" -> PartitionStatus.Defaulted
+    "CANCELLED" -> PartitionStatus.Cancelled
+    else -> PartitionStatus.Unknown
 }
 
 /**
