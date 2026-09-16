@@ -25,7 +25,7 @@ import com.liquilabs.vankoo.investor.home.presentation.HomeScreen
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
 import com.liquilabs.vankoo.investor.iam.presentation.navigation.SignInRoute
 import com.liquilabs.vankoo.investor.iam.presentation.navigation.iamGraph
-import com.liquilabs.vankoo.investor.investment.presentation.MarketScreen
+import com.liquilabs.vankoo.investor.investment.presentation.navigation.investmentGraph
 import com.liquilabs.vankoo.investor.profile.presentation.ProfileScreen
 import com.liquilabs.vankoo.investor.finance.presentation.navigation.financeGraph
 import kotlinx.coroutines.flow.first
@@ -98,7 +98,7 @@ fun VankooNavHost(
                 )
             }
 
-            composable<MarketRoute> { MarketScreen() }
+            investmentGraph(navController)
 
             financeGraph(navController)
 

@@ -15,7 +15,6 @@
     <string name="tab_profile">Profile</string>
 
     <!-- Sections with no screen yet. Provisional: nobody designed this copy. -->
-    <string name="market_title">Market</string>
     <string name="profile_title">My profile</string>
     <string name="placeholder_title">Still under construction</string>
     <string name="placeholder_body">This section will arrive in a coming version of the app.</string>
@@ -51,4 +50,6 @@
     </string-array>
     <!-- day, month, year, time -->
     <string name="date_long_format">%2$s %1$s, %3$s, %4$s</string>
+    <!-- day, month, year -->
+    <string name="date_long_date_format">%2$s %1$s, %3$s</string>
 </resources>
