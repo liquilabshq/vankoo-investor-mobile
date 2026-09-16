@@ -1,6 +1,7 @@
 package com.liquilabs.vankoo.investor.finance.infrastructure
 
 import com.liquilabs.vankoo.investor.finance.domain.model.Currency
+import com.liquilabs.vankoo.investor.finance.domain.model.DebitReason
 import com.liquilabs.vankoo.investor.finance.domain.model.Deposit
 import com.liquilabs.vankoo.investor.finance.domain.model.DepositFailureReason
 import com.liquilabs.vankoo.investor.finance.domain.model.DepositStatus
@@ -9,8 +10,10 @@ import com.liquilabs.vankoo.investor.finance.domain.model.MovementDirection
 import com.liquilabs.vankoo.investor.finance.domain.model.MovementKind
 import com.liquilabs.vankoo.investor.finance.domain.model.MovementPage
 import com.liquilabs.vankoo.investor.finance.domain.model.Wallet
+import com.liquilabs.vankoo.investor.finance.domain.model.WalletDebit
 import com.liquilabs.vankoo.investor.finance.domain.model.WalletMovement
 import com.liquilabs.vankoo.investor.finance.infrastructure.dto.DepositResponseDto
+import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletDebitResponseDto
 import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletMovementDto
 import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletMovementPageDto
 import com.liquilabs.vankoo.investor.finance.infrastructure.dto.WalletResponseDto
@@ -45,7 +48,16 @@ internal fun WalletMovementDto.toDomain(): WalletMovement = WalletMovement(
     direction = MovementDirection.entries.firstOrNull { it.name == direction } ?: MovementDirection.CREDIT,
     amount = Money(amountMinor, currency.toCurrency()),
     sourceDepositId = sourceDepositId,
+    debitId = debitId,
     occurredAt = Instant.parse(occurredAt),
+)
+
+internal fun WalletDebitResponseDto.toDomain(): WalletDebit = WalletDebit(
+    id = debitId,
+    walletId = walletId,
+    accountId = accountId,
+    amount = Money(amountMinor, currency.toCurrency()),
+    reason = DebitReason.entries.firstOrNull { it.name == reason } ?: DebitReason.UNKNOWN,
 )
 
 @OptIn(ExperimentalTime::class)

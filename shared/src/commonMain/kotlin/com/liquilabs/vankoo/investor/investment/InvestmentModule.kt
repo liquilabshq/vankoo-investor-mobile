@@ -5,7 +5,9 @@ import com.liquilabs.vankoo.investor.investment.application.GetMarketplace
 import com.liquilabs.vankoo.investor.investment.application.InvestInAuction
 import com.liquilabs.vankoo.investor.investment.domain.repository.AuctionRepository
 import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorBalance
+import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorWallet
 import com.liquilabs.vankoo.investor.investment.infrastructure.FinanceInvestorBalance
+import com.liquilabs.vankoo.investor.investment.infrastructure.FinanceInvestorWallet
 import com.liquilabs.vankoo.investor.investment.infrastructure.HttpAuctionRepository
 import com.liquilabs.vankoo.investor.investment.infrastructure.InvestmentApi
 import com.liquilabs.vankoo.investor.investment.presentation.confirm.ConfirmInvestmentViewModel
@@ -28,13 +30,14 @@ import org.koin.dsl.module
 val investmentModule = module {
     single { InvestmentApi(client = get()) }
     single<AuctionRepository> { HttpAuctionRepository(get()) }
-    // The one binding that reaches outside this context, and the only one: see
+    // The two bindings that reach outside this context, and the only two: see
     // FinanceInvestorBalance for why the seam is a port and not an injected use case.
     single<InvestorBalance> { FinanceInvestorBalance(get()) }
+    single<InvestorWallet> { FinanceInvestorWallet(get()) }
 
     factory { GetMarketplace(get()) }
     factory { GetAuction(get()) }
-    factory { InvestInAuction(get()) }
+    factory { InvestInAuction(get(), get()) }
 
     viewModelOf(::MarketViewModel)
     viewModel { (auctionId: String) -> AuctionDetailViewModel(auctionId, get()) }

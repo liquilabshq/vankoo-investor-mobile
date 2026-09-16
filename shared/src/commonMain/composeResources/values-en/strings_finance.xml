@@ -18,6 +18,9 @@
     <string name="finance_movement_commission">Fee</string>
     <string name="finance_movement_other">Movement</string>
 
+    <!-- Coded Finance errors (problem+json) -->
+    <string name="finance_error_insufficient_balance">Your balance does not cover this amount.</string>
+
     <!-- Top up -->
     <string name="top_up_title">How much do you want to add?</string>
     <string name="top_up_title_short">Top up</string>

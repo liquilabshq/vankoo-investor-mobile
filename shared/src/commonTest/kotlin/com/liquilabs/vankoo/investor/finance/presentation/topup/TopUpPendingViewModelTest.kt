@@ -5,11 +5,13 @@ import com.liquilabs.vankoo.investor.core.result.AppResult
 import com.liquilabs.vankoo.investor.finance.application.GetDeposit
 import com.liquilabs.vankoo.investor.finance.application.GetWallet
 import com.liquilabs.vankoo.investor.finance.domain.model.Currency
+import com.liquilabs.vankoo.investor.finance.domain.model.DebitReason
 import com.liquilabs.vankoo.investor.finance.domain.model.Deposit
 import com.liquilabs.vankoo.investor.finance.domain.model.DepositStatus
 import com.liquilabs.vankoo.investor.finance.domain.model.Money
 import com.liquilabs.vankoo.investor.finance.domain.model.MovementPage
 import com.liquilabs.vankoo.investor.finance.domain.model.Wallet
+import com.liquilabs.vankoo.investor.finance.domain.model.WalletDebit
 import com.liquilabs.vankoo.investor.finance.domain.repository.DepositRepository
 import com.liquilabs.vankoo.investor.finance.domain.repository.WalletRepository
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
@@ -309,6 +311,13 @@ class TopUpPendingViewModelTest {
             page: Int,
             size: Int,
         ): AppResult<MovementPage> = error("not under test")
+
+        override suspend fun debit(
+            accountId: String,
+            amount: Money,
+            reason: DebitReason,
+            idempotencyKey: String,
+        ): AppResult<WalletDebit> = error("not under test")
     }
 
     private class FakeSessionStore : SessionStore {

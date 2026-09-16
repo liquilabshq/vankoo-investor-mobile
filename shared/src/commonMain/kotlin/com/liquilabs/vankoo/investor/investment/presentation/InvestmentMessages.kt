@@ -3,6 +3,7 @@ package com.liquilabs.vankoo.investor.investment.presentation
 import androidx.compose.runtime.Composable
 import com.liquilabs.vankoo.investor.core.result.AppError
 import com.liquilabs.vankoo.investor.investment.domain.model.AuctionStatus
+import com.liquilabs.vankoo.investor.investment.domain.model.DebitedButNotInvested
 import com.liquilabs.vankoo.investor.investment.domain.model.InvestmentFailure
 import com.liquilabs.vankoo.investor.investment.domain.model.RiskGrade
 import org.jetbrains.compose.resources.stringResource
@@ -15,6 +16,8 @@ import vankoo.shared.generated.resources.error_network
 import vankoo.shared.generated.resources.error_server
 import vankoo.shared.generated.resources.error_unexpected
 import vankoo.shared.generated.resources.iam_error_unauthenticated
+import vankoo.shared.generated.resources.investment_error_debited_not_invested
+import vankoo.shared.generated.resources.investment_error_insufficient_balance
 import vankoo.shared.generated.resources.risk_grade_a
 import vankoo.shared.generated.resources.risk_grade_b
 import vankoo.shared.generated.resources.risk_grade_c
@@ -36,8 +39,12 @@ fun AppError.investmentMessage(): String = when (this) {
     AppError.Network -> stringResource(Res.string.error_network)
     is AppError.Server -> stringResource(Res.string.error_server)
     is AppError.Unexpected -> stringResource(Res.string.error_unexpected)
-    is AppError.Business -> when (reason) {
+    is AppError.Business -> when (val reason = reason) {
         InvestmentFailure.Unauthenticated -> stringResource(Res.string.iam_error_unauthenticated)
+        InvestmentFailure.InsufficientBalance -> stringResource(Res.string.investment_error_insufficient_balance)
+        // Told in full: the balance already went down. The auction's own reason is
+        // not repeated — "retry with this amount" is the only useful instruction.
+        is DebitedButNotInvested -> stringResource(Res.string.investment_error_debited_not_invested)
         else -> stringResource(Res.string.error_unexpected)
     }
 }

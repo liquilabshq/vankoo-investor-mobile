@@ -13,7 +13,7 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual val platformModule: Module = module {
-    single { AppConfig(apiBaseUrl = API_BASE_URL, financeBaseUrl = FINANCE_BASE_URL) }
+    single { AppConfig(apiBaseUrl = API_BASE_URL) }
 
     // One instance, shared: VankooAppHost writes the activity into it while its
     // content is composed and the opener reads it when a Custom Tab is launched. A
@@ -36,9 +36,6 @@ actual val platformModule: Module = module {
  * a build field.
  */
 private const val API_BASE_URL = "http://10.0.2.2:8080"
-
-/** Finance straight from the IDE, until the gateway routes it. See AppConfig. */
-private const val FINANCE_BASE_URL = "http://10.0.2.2:8083"
 
 /**
  * Entry point for the Android app module.

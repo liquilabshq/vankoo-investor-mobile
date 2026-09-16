@@ -15,6 +15,7 @@ import com.liquilabs.vankoo.investor.iam.application.SignUp
 import com.liquilabs.vankoo.investor.iam.domain.repository.AuthRepository
 import com.liquilabs.vankoo.investor.iam.domain.repository.SessionStore
 import com.liquilabs.vankoo.investor.iam.infrastructure.IamApi
+import com.liquilabs.vankoo.investor.finance.application.DebitWallet
 import com.liquilabs.vankoo.investor.finance.application.GetDeposit
 import com.liquilabs.vankoo.investor.finance.application.GetWallet
 import com.liquilabs.vankoo.investor.finance.application.GetWalletMovements
@@ -27,6 +28,7 @@ import com.liquilabs.vankoo.investor.investment.application.GetMarketplace
 import com.liquilabs.vankoo.investor.investment.application.InvestInAuction
 import com.liquilabs.vankoo.investor.investment.domain.repository.AuctionRepository
 import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorBalance
+import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorWallet
 import com.liquilabs.vankoo.investor.investment.infrastructure.InvestmentApi
 import io.ktor.client.HttpClient
 import kotlin.test.AfterTest
@@ -78,16 +80,18 @@ class KoinGraphTest {
         koin.get<GetWalletMovements>()
         koin.get<InitiateDeposit>()
         koin.get<GetDeposit>()
+        koin.get<DebitWallet>()
         koin.get<InvestmentApi>()
         koin.get<AuctionRepository>()
         koin.get<GetMarketplace>()
         koin.get<GetAuction>()
         koin.get<InvestInAuction>()
         koin.get<InvestorBalance>()
+        koin.get<InvestorWallet>()
     }
 
     private val testPlatformModule = module {
-        single { AppConfig(apiBaseUrl = "http://localhost", financeBaseUrl = "http://localhost/finance") }
+        single { AppConfig(apiBaseUrl = "http://localhost") }
         single<UrlOpener> { UrlOpener { false } }
         // Never opened: DataStore does not touch the file until something reads it.
         single { createVankooDataStore { "build/koin-graph-test.preferences_pb" } }

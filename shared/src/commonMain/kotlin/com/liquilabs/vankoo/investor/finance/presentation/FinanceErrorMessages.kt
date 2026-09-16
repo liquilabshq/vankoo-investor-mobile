@@ -12,6 +12,7 @@ import vankoo.shared.generated.resources.error_network
 import vankoo.shared.generated.resources.error_server
 import vankoo.shared.generated.resources.error_unexpected
 import vankoo.shared.generated.resources.iam_error_unauthenticated
+import vankoo.shared.generated.resources.finance_error_insufficient_balance
 import vankoo.shared.generated.resources.finance_failure_declined_body
 import vankoo.shared.generated.resources.finance_failure_declined_title
 import vankoo.shared.generated.resources.finance_failure_expired_body
@@ -41,7 +42,13 @@ fun AppError.financeMessage(): String = when (this) {
     is AppError.Server -> stringResource(Res.string.error_server)
     is AppError.Unexpected -> stringResource(Res.string.error_unexpected)
     is AppError.Business -> when (reason) {
-        FinanceFailure.Unauthenticated -> stringResource(Res.string.iam_error_unauthenticated)
+        FinanceFailure.Unauthenticated,
+        FinanceFailure.Forbidden,
+        -> stringResource(Res.string.iam_error_unauthenticated)
+        FinanceFailure.InsufficientBalance -> stringResource(Res.string.finance_error_insufficient_balance)
+        // The rest are answers to a request this app never builds by hand — a
+        // malformed id, a reused key with a different body — so if one arrives it
+        // is a bug on this side, and "something went wrong" is the honest wording.
         else -> stringResource(Res.string.error_unexpected)
     }
 }

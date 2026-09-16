@@ -3,6 +3,7 @@ package com.liquilabs.vankoo.investor.investment.presentation.confirm
 import com.liquilabs.vankoo.investor.core.format.MoneyFormat
 import com.liquilabs.vankoo.investor.core.result.AppError
 import com.liquilabs.vankoo.investor.investment.domain.model.AuctionDetail
+import com.liquilabs.vankoo.investor.investment.domain.model.DebitedButNotInvested
 import com.liquilabs.vankoo.investor.investment.domain.model.Investment
 
 /**
@@ -23,7 +24,16 @@ data class ConfirmInvestmentUiState(
     /** The partition the auction granted. Non-null once it is bought. */
     val done: Investment? = null,
     val error: AppError? = null,
+    /**
+     * A debit that was applied for the amount in the field and never became a share.
+     * Kept until a retry turns it into one: while it is here the amount cannot change,
+     * because a new amount would be a new debit on top of this one.
+     */
+    val pendingDebit: DebitedButNotInvested? = null,
 ) {
+    val awaitsRetryOfDebitedAmount: Boolean
+        get() = pendingDebit != null
+
     val amountMinor: Long?
         get() = MoneyFormat.parseMinor(amountText).takeIf { it != null && it > 0L }
 

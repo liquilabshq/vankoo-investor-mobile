@@ -29,5 +29,25 @@ data class WalletMovementDto(
     val amountMinor: Long,
     val currency: String,
     val sourceDepositId: String? = null,
+    val debitId: String? = null,
     val occurredAt: String,
+)
+
+/** Body of `POST .../wallets/{currency}/debits`, mirroring `CreateWalletDebitResource`. */
+@Serializable
+data class CreateWalletDebitRequestDto(
+    val amountMinor: Long,
+    /** A `WalletMovementType` name. The app only ever sends `INVERSION`. */
+    val reason: String,
+)
+
+/** The 201 of a debit, mirroring `WalletDebitResource`. */
+@Serializable
+data class WalletDebitResponseDto(
+    val debitId: String,
+    val walletId: String,
+    val accountId: String,
+    val currency: String,
+    val amountMinor: Long,
+    val reason: String,
 )
