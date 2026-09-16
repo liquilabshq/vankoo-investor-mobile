@@ -103,3 +103,37 @@ data class FinancialQuoteDto(
     @Serializable(with = DecimalAsMinorUnits::class) val platformFeeTotal: Long,
     @Serializable(with = DecimalAsMinorUnits::class) val mypeAdvance: Long,
 )
+
+/**
+ * `POST /api/v1/auctions/{id}/investments`, mirroring `CreateInvestmentResource`.
+ *
+ * `transactionId` is the client's own reference and doubles as the idempotency key:
+ * `Auction.addInvestment` looks for a partition already bought under it and replays
+ * that one instead of buying a second, and rejects it outright if the amount or the
+ * investor differ. So a retry must carry the same one, and only a success may mint a
+ * new one.
+ */
+@Serializable
+data class CreateInvestmentRequestDto(
+    val investorId: String,
+    @Serializable(with = DecimalAsMinorUnits::class) val amount: Long,
+    val currency: String,
+    val transactionId: String,
+)
+
+/** The partition just bought, mirroring `InvestmentResponseResource`. */
+@Serializable
+data class InvestmentResponseDto(
+    val partitionId: String,
+    val auctionId: String,
+    val investorId: String,
+    @Serializable(with = DecimalAsMinorUnits::class) val amount: Long,
+    val currency: String,
+    val participationPct: Double,
+    @Serializable(with = DecimalAsMinorUnits::class) val expectedMaturityAmount: Long,
+    @Serializable(with = DecimalAsMinorUnits::class) val expectedGrossProfit: Long,
+    val returnRatePct: Double,
+    val status: String,
+    val purchasedAt: String? = null,
+    val transactionId: String? = null,
+)

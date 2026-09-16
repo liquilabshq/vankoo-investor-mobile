@@ -19,7 +19,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TrendingUp
@@ -59,9 +58,9 @@ import vankoo.shared.generated.resources.auction_detail_due
 import vankoo.shared.generated.resources.auction_detail_due_subtitle
 import vankoo.shared.generated.resources.auction_detail_funded_caption
 import vankoo.shared.generated.resources.auction_detail_invoice_amount
+import vankoo.shared.generated.resources.auction_detail_invest
 import vankoo.shared.generated.resources.auction_detail_invoice_title
 import vankoo.shared.generated.resources.auction_detail_mype_net
-import vankoo.shared.generated.resources.auction_detail_no_investing_yet
 import vankoo.shared.generated.resources.auction_detail_not_found_body
 import vankoo.shared.generated.resources.auction_detail_not_found_title
 import vankoo.shared.generated.resources.auction_detail_panel_caption
@@ -69,6 +68,9 @@ import vankoo.shared.generated.resources.auction_detail_payer_ruc
 import vankoo.shared.generated.resources.auction_detail_platform_fee
 import vankoo.shared.generated.resources.auction_detail_remaining_label
 import vankoo.shared.generated.resources.auction_detail_target_label
+import vankoo.shared.generated.resources.auction_detail_yield_label
+import vankoo.shared.generated.resources.auction_detail_yield_value
+import vankoo.shared.generated.resources.auction_term_days
 import vankoo.shared.generated.resources.market_retry
 import vankoo.shared.generated.resources.market_title
 
@@ -86,14 +88,21 @@ import vankoo.shared.generated.resources.market_title
  *   which is the two labels the wrong way round: in `AuctionPricingCalculator` the
  *   target is `face − investorProfit` and the MYPE's advance is what is left of the
  *   target after the fee. The order here is the one that adds up.
- * - There is no «Invertir» button. Investment takes an investment without debiting
- *   anything — it never calls Finance — so the button would move money on one side of
- *   the platform and not the other. It arrives with the confirm screen.
+ * - «Invertir» leads to the confirm screen, which is where the caveat now lives:
+ *   Investment takes an investment without debiting anything, so the wallet does not
+ *   move. Saying it there, next to the amount, beats saying it here next to a figure
+ *   nobody is committing yet.
+ *
+ * And one row the mockups do not have, **pending design**: «Tu rendimiento esperado».
+ * The term rate alone cannot be compared between auctions — 8.1 % over 201 days is a
+ * worse deal than 2.4 % over 76 — so the screen was inviting the wrong choice. Its
+ * wording and placement still want a pass in Figma.
  */
 @Composable
 fun AuctionDetailScreen(
     auctionId: String,
     onBack: () -> Unit,
+    onInvest: (String) -> Unit,
     viewModel: AuctionDetailViewModel = koinViewModel { parametersOf(auctionId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -145,7 +154,7 @@ fun AuctionDetailScreen(
                     )
                 }
 
-                auction != null -> AuctionBody(auction)
+                auction != null -> AuctionBody(auction, onInvest = { onInvest(auction.auctionId) })
             }
 
             state.error?.let { error ->
@@ -164,7 +173,7 @@ fun AuctionDetailScreen(
 }
 
 @Composable
-private fun ColumnScope.AuctionBody(auction: AuctionDetail) {
+private fun ColumnScope.AuctionBody(auction: AuctionDetail, onInvest: () -> Unit) {
     val colors = VankooTheme.colors
     val type = VankooTheme.typography
     val symbol = auction.invoiceAmount.currency.symbol
@@ -191,6 +200,20 @@ private fun ColumnScope.AuctionBody(auction: AuctionDetail) {
             primaryCaption = fundingCaption(auction),
             secondaryLabel = stringResource(Res.string.auction_detail_target_label),
             secondaryValue = MoneyFormat.format(target.amountMinor, symbol),
+            action = if (auction.status.closedLabel() == null) {
+                {
+                    VankooButton(
+                        text = stringResource(Res.string.auction_detail_invest),
+                        onClick = onInvest,
+                        modifier = Modifier.fillMaxWidth(),
+                        height = VankooSize.controlMd,
+                    )
+                }
+            } else {
+                // Fully funded, expired or cancelled: the panel keeps the figures and
+                // drops the way in. The caption above already says which.
+                null
+            },
         )
         VankooProgressBar(fraction = auction.progressFraction)
     } else {
@@ -201,14 +224,6 @@ private fun ColumnScope.AuctionBody(auction: AuctionDetail) {
             primaryValue = MoneyFormat.format(auction.invoiceAmount.amountMinor, symbol),
         )
     }
-
-    Text(
-        text = stringResource(Res.string.auction_detail_no_investing_yet),
-        style = type.caption,
-        color = colors.textMuted,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
-    )
 
     VankooCard {
         auction.acceptedQuote?.let { quote -> Breakdown(quote, symbol) }
@@ -276,6 +291,22 @@ private fun ColumnScope.Breakdown(quote: FinancialQuote, symbol: String) {
         text = stringResource(Res.string.auction_detail_breakdown_note),
         style = type.caption,
         color = colors.textSecondary,
+    )
+
+    // PENDING DESIGN. Not in the mockups. It is a row and not a sentence because the
+    // card already speaks in rows, and because the term rate is right above it —
+    // «Descuento (1.9 %)» — so the two numbers sit on screen together without anyone
+    // having to write out that they are the same deal. "Esperado" carries the caveat
+    // a paragraph was carrying before: a TEA on a deposit is promised, this one
+    // arrives only if the payer pays.
+    MoneyRow(
+        label = stringResource(Res.string.auction_detail_yield_label),
+        value = stringResource(
+            Res.string.auction_detail_yield_value,
+            PercentFormat.format(quote.investorTeaPct),
+            pluralStringResource(Res.plurals.auction_term_days, quote.termDays, quote.termDays),
+        ),
+        emphasised = true,
     )
 }
 

@@ -15,3 +15,12 @@ data object MarketplaceRoute
  */
 @Serializable
 data class AuctionDetailRoute(val auctionId: String)
+
+/**
+ * «¿Cuánto quieres invertir?», for one auction.
+ *
+ * The id again, and for the same reason: what is left to fund is exactly what the
+ * screen has to be right about, and it is what other people are changing.
+ */
+@Serializable
+data class ConfirmInvestmentRoute(val auctionId: String)
