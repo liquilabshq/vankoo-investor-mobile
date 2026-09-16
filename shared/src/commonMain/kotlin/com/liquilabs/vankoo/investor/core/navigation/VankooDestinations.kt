@@ -18,6 +18,16 @@ data object HomeRoute
 data object MarketRoute
 
 /**
+ * The investment context's nested graph, not a screen.
+ *
+ * Navigating here lands on the marketplace — the context's start destination — and
+ * the detail of one auction sits inside it, which is what keeps the Mercado tab lit
+ * while someone is reading one. Same shape, and same reason, as [FinanceSection].
+ */
+@Serializable
+data object MarketSection
+
+/**
  * The finance context's nested graph, not a screen.
  *
  * Navigating here lands on the wallet — the context's start destination — and every

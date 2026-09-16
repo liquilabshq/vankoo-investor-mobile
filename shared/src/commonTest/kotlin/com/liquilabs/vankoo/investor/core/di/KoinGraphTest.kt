@@ -22,6 +22,10 @@ import com.liquilabs.vankoo.investor.finance.application.InitiateDeposit
 import com.liquilabs.vankoo.investor.finance.domain.repository.DepositRepository
 import com.liquilabs.vankoo.investor.finance.domain.repository.WalletRepository
 import com.liquilabs.vankoo.investor.finance.infrastructure.FinanceApi
+import com.liquilabs.vankoo.investor.investment.application.GetAuction
+import com.liquilabs.vankoo.investor.investment.application.GetMarketplace
+import com.liquilabs.vankoo.investor.investment.domain.repository.AuctionRepository
+import com.liquilabs.vankoo.investor.investment.infrastructure.InvestmentApi
 import io.ktor.client.HttpClient
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -72,6 +76,10 @@ class KoinGraphTest {
         koin.get<GetWalletMovements>()
         koin.get<InitiateDeposit>()
         koin.get<GetDeposit>()
+        koin.get<InvestmentApi>()
+        koin.get<AuctionRepository>()
+        koin.get<GetMarketplace>()
+        koin.get<GetAuction>()
     }
 
     private val testPlatformModule = module {
