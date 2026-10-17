@@ -10,9 +10,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TrendingUp
 import com.liquilabs.vankoo.investor.core.designsystem.VankooSize
@@ -38,6 +41,7 @@ import com.liquilabs.vankoo.investor.core.format.PercentFormat
 import com.liquilabs.vankoo.investor.core.format.daysUntil
 import com.liquilabs.vankoo.investor.core.format.formatLongDate
 import com.liquilabs.vankoo.investor.investment.domain.model.AuctionDetail
+import com.liquilabs.vankoo.investor.investment.domain.model.GreenCertification
 import com.liquilabs.vankoo.investor.investment.domain.model.FinancialQuote
 import com.liquilabs.vankoo.investor.investment.presentation.closedLabel
 import com.liquilabs.vankoo.investor.investment.presentation.components.GreenInvoiceBadge
@@ -55,6 +59,18 @@ import vankoo.shared.generated.resources.auction_detail_breakdown_note
 import vankoo.shared.generated.resources.auction_detail_breakdown_title
 import vankoo.shared.generated.resources.auction_detail_discount_row
 import vankoo.shared.generated.resources.auction_detail_due
+import vankoo.shared.generated.resources.auction_detail_green_title
+import vankoo.shared.generated.resources.auction_detail_green_standard
+import vankoo.shared.generated.resources.auction_detail_green_issuer
+import vankoo.shared.generated.resources.auction_detail_green_valid_until
+import vankoo.shared.generated.resources.auction_detail_green_note
+import vankoo.shared.generated.resources.green_standard_iso_14001
+import vankoo.shared.generated.resources.green_standard_iso_50001
+import vankoo.shared.generated.resources.green_criterion_certificate_readable
+import vankoo.shared.generated.resources.green_criterion_accepted_standard
+import vankoo.shared.generated.resources.green_criterion_in_force
+import vankoo.shared.generated.resources.green_criterion_holder_matches_sunat
+import vankoo.shared.generated.resources.green_criterion_not_environmental_offender
 import vankoo.shared.generated.resources.auction_detail_due_subtitle
 import vankoo.shared.generated.resources.auction_detail_funded_caption
 import vankoo.shared.generated.resources.auction_detail_invoice_amount
@@ -228,7 +244,82 @@ private fun ColumnScope.AuctionBody(auction: AuctionDetail, onInvest: () -> Unit
     VankooCard {
         auction.acceptedQuote?.let { quote -> Breakdown(quote, symbol) }
         InvoiceFacts(auction)
+        auction.greenCertification?.let { GreenFacts(it) }
     }
+}
+
+/**
+ * «Por qué es verde» (US10): the MYPE's certificate and every criterion it passed,
+ * so the green stamp is something the investor can check rather than take on trust.
+ *
+ * PENDING DESIGN. Not in the mockups: it reuses the rows of the card above. The note
+ * at the end says what the check does not prove, the same words the MYPE reads on its
+ * profile, because the screen should not promise more than the rules do.
+ */
+@Composable
+private fun ColumnScope.GreenFacts(certification: GreenCertification) {
+    val colors = VankooTheme.colors
+    val type = VankooTheme.typography
+
+    Divider()
+    Text(
+        text = stringResource(Res.string.auction_detail_green_title),
+        style = type.bodyStrong,
+        color = colors.textPrimary,
+    )
+    MoneyRow(
+        label = stringResource(Res.string.auction_detail_green_standard),
+        value = certification.standard.standardLabel(),
+    )
+    MoneyRow(
+        label = stringResource(Res.string.auction_detail_green_issuer),
+        value = certification.issuer,
+    )
+    MoneyRow(
+        label = stringResource(Res.string.auction_detail_green_valid_until),
+        value = formatLongDate(certification.validUntil),
+    )
+    certification.criteria.forEach { criterion ->
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(VankooSpacing.s8),
+            verticalAlignment = Alignment.Top,
+        ) {
+            Icon(
+                imageVector = Lucide.CircleCheck,
+                contentDescription = null,
+                tint = colors.accentGreenFinanceFg,
+                modifier = Modifier.size(VankooSize.iconSm),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = criterion.code.criterionLabel(), style = type.caption, color = colors.textPrimary)
+                criterion.detail?.let { Text(text = it, style = type.caption, color = colors.textMuted) }
+            }
+        }
+    }
+    Text(
+        text = stringResource(Res.string.auction_detail_green_note),
+        style = type.caption,
+        color = colors.textSecondary,
+    )
+}
+
+/** A standard the app knows by name; any other is shown by its code. */
+@Composable
+private fun String.standardLabel(): String = when (this) {
+    "ISO_14001" -> stringResource(Res.string.green_standard_iso_14001)
+    "ISO_50001" -> stringResource(Res.string.green_standard_iso_50001)
+    else -> this
+}
+
+/** The criteria of the risk service's green-v1 rules; an unknown one is shown by its code. */
+@Composable
+private fun String.criterionLabel(): String = when (this) {
+    "CERTIFICATE_READABLE" -> stringResource(Res.string.green_criterion_certificate_readable)
+    "ACCEPTED_STANDARD" -> stringResource(Res.string.green_criterion_accepted_standard)
+    "IN_FORCE" -> stringResource(Res.string.green_criterion_in_force)
+    "HOLDER_MATCHES_SUNAT" -> stringResource(Res.string.green_criterion_holder_matches_sunat)
+    "NOT_ENVIRONMENTAL_OFFENDER" -> stringResource(Res.string.green_criterion_not_environmental_offender)
+    else -> this
 }
 
 /**
