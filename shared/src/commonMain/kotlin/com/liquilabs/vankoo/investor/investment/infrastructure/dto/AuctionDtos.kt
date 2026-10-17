@@ -72,6 +72,7 @@ data class AuctionDetailsDto(
     val payerName: String,
     val dueDate: String,
     val greenCertified: Boolean = false,
+    val greenCertification: GreenCertificationDto? = null,
     val fullBalanceOutstandingConfirmed: Boolean = false,
     val publishedAt: String? = null,
     val expiresAt: String? = null,
@@ -79,6 +80,26 @@ data class AuctionDetailsDto(
     val cancelledAt: String? = null,
     val cancellationReason: String? = null,
     val acceptedQuote: FinancialQuoteDto? = null,
+)
+
+/**
+ * Why the auction is green, mirroring `GreenCertificationResource`: the MYPE's
+ * certificate as the risk service validated it, and every criterion it passed.
+ * Null when the auction is not green.
+ */
+@Serializable
+data class GreenCertificationDto(
+    val certificationId: String,
+    val standard: String,
+    val issuer: String,
+    val validUntil: String,
+    val criteria: List<GreenCriterionDto> = emptyList(),
+)
+
+@Serializable
+data class GreenCriterionDto(
+    val code: String,
+    val detail: String? = null,
 )
 
 /**
