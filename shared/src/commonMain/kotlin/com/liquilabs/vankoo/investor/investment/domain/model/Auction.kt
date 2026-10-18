@@ -118,6 +118,7 @@ data class AuctionDetail(
     val currentFunding: Money,
     val dueDate: LocalDate,
     val greenCertified: Boolean,
+    val greenCertification: GreenCertification?,
     val expiresAt: Instant?,
     val acceptedQuote: FinancialQuote?,
 ) {
@@ -161,4 +162,25 @@ data class FinancialQuote(
     val platformFeeTotal: Money,
     val platformMonthlyFeeRatePct: Double,
     val mypeAdvance: Money,
+)
+
+/**
+ * The environmental certificate that makes an auction green (US10), as the risk
+ * service validated it: the MYPE's, not the invoice's.
+ *
+ * [standard] stays a string and not an enum: Investment accepts ISO 14001 and ISO
+ * 50001 today, and a standard this app has not been taught is still worth showing by
+ * its code rather than hiding the whole section.
+ */
+data class GreenCertification(
+    val standard: String,
+    val issuer: String,
+    val validUntil: LocalDate,
+    val criteria: List<GreenCriterion>,
+)
+
+/** One check the certificate passed, e.g. `IN_FORCE`; [detail] comes in Spanish from the risk service. */
+data class GreenCriterion(
+    val code: String,
+    val detail: String?,
 )

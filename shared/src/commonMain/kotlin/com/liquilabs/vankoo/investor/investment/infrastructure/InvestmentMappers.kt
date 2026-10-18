@@ -1,6 +1,8 @@
 package com.liquilabs.vankoo.investor.investment.infrastructure
 
 import com.liquilabs.vankoo.investor.investment.domain.model.AuctionDetail
+import com.liquilabs.vankoo.investor.investment.domain.model.GreenCertification
+import com.liquilabs.vankoo.investor.investment.domain.model.GreenCriterion
 import com.liquilabs.vankoo.investor.investment.domain.model.AuctionStatus
 import com.liquilabs.vankoo.investor.investment.domain.model.Currency
 import com.liquilabs.vankoo.investor.investment.domain.model.FinancialQuote
@@ -11,6 +13,7 @@ import com.liquilabs.vankoo.investor.investment.domain.model.Money
 import com.liquilabs.vankoo.investor.investment.domain.model.PartitionStatus
 import com.liquilabs.vankoo.investor.investment.domain.model.RiskGrade
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.AuctionDetailsDto
+import com.liquilabs.vankoo.investor.investment.infrastructure.dto.GreenCertificationDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.FinancialQuoteDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.InvestmentResponseDto
 import com.liquilabs.vankoo.investor.investment.infrastructure.dto.MarketplaceAuctionDto
@@ -74,8 +77,21 @@ internal fun AuctionDetailsDto.toDomain(): AuctionDetail {
         currentFunding = Money(currentFunding, money),
         dueDate = LocalDate.parse(dueDate),
         greenCertified = greenCertified,
+        // A certificate whose date does not parse is dropped, not the auction: the
+        // badge still says green, only the "why" section stays out.
+        greenCertification = greenCertification?.toDomainOrNull(),
         expiresAt = expiresAt?.let(::parseInstantOrNull),
         acceptedQuote = acceptedQuote?.toDomain(),
+    )
+}
+
+internal fun GreenCertificationDto.toDomainOrNull(): GreenCertification? {
+    val until = runCatching { LocalDate.parse(validUntil) }.getOrNull() ?: return null
+    return GreenCertification(
+        standard = standard,
+        issuer = issuer,
+        validUntil = until,
+        criteria = criteria.map { GreenCriterion(it.code, it.detail) },
     )
 }
 

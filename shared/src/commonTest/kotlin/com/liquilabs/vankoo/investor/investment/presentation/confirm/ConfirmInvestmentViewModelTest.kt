@@ -257,6 +257,7 @@ class ConfirmInvestmentViewModelTest {
             currentFunding = Money(0L, Currency.PEN),
             dueDate = LocalDate(2026, 12, 1),
             greenCertified = false,
+            greenCertification = null,
             expiresAt = null,
             acceptedQuote = null,
         )
