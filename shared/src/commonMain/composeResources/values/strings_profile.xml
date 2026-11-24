@@ -1,0 +1,67 @@
+<resources>
+    <!-- Onboarding del inversionista (Figma: APP · Mockups › Perfil) -->
+    <string name="kyc_sign_out">Salir</string>
+    <string name="kyc_title">Completa tu perfil</string>
+    <string name="kyc_subtitle">Verificamos tu identidad antes de que puedas invertir. Solo se hace una vez.</string>
+    <string name="kyc_section_personal">Tus datos</string>
+    <string name="kyc_section_address">Dirección de facturación</string>
+    <string name="kyc_section_document">Documento de identidad</string>
+    <string name="kyc_dni">DNI</string>
+    <string name="kyc_first_name">Nombres</string>
+    <string name="kyc_last_name">Apellidos</string>
+    <string name="kyc_phone">Teléfono</string>
+    <string name="kyc_street">Calle</string>
+    <string name="kyc_city">Ciudad</string>
+    <string name="kyc_state">Departamento</string>
+    <string name="kyc_postal_code">Código postal</string>
+    <string name="kyc_country">País</string>
+    <string name="kyc_country_default">Perú</string>
+    <string name="kyc_submit">Enviar para verificar</string>
+    <string name="kyc_error_dni">El DNI tiene 8 dígitos.</string>
+    <string name="kyc_error_required">Completa este campo.</string>
+    <string name="kyc_error_photo">Sube una foto de tu DNI.</string>
+    <string name="kyc_upload_title">Foto de tu DNI</string>
+    <string name="kyc_upload_body">La cara con tu foto, con buena luz y sin recortar los bordes. JPG o PNG.</string>
+    <string name="kyc_upload_take">Tomar foto</string>
+    <string name="kyc_upload_gallery">Elegir de la galería</string>
+    <string name="kyc_upload_done">Foto del DNI subida</string>
+    <string name="kyc_upload_replace">Cambiar foto</string>
+    <string name="kyc_upload_uploading">Subiendo la foto…</string>
+    <string name="kyc_retry">Reintentar</string>
+
+    <string name="kyc_review_title">Estamos revisando tu perfil</string>
+    <string name="kyc_review_body">Comprobamos tu identidad con el documento que enviaste.</string>
+    <string name="kyc_review_notice_title">Puedes entrar, pero aún no invertir</string>
+    <string name="kyc_review_notice_body">Podrás recargar tu billetera y participar en subastas cuando te verifiquemos.</string>
+    <string name="kyc_go_home">Ir al inicio</string>
+    <string name="kyc_refresh">Ver si ya está</string>
+
+    <string name="kyc_rejected_title">No pudimos verificar tu identidad</string>
+    <string name="kyc_rejected_body">Revisa lo que nos indican.</string>
+    <string name="kyc_rejected_notice_title">Motivo</string>
+    <!-- PENDIENTE: Profile no admite reenviar tras un rechazo (assertKycIsPending). El mockup tiene «Corregir y reenviar». -->
+    <string name="kyc_rejected_support">Por ahora no se puede reenviar desde la app. Escríbenos y lo revisamos contigo.</string>
+
+    <string name="kyc_verified_title">Tu identidad está verificada</string>
+    <string name="kyc_verified_body">Ya puedes recargar tu billetera e invertir en subastas.</string>
+
+    <!-- Pestaña Perfil -->
+    <string name="profile_status_label">Verificación de identidad</string>
+    <string name="profile_status_not_started">Sin completar</string>
+    <string name="profile_status_in_review">En revisión</string>
+    <string name="profile_status_verified">Verificado</string>
+    <string name="profile_status_rejected">Rechazado</string>
+    <string name="profile_complete_cta">Completar perfil</string>
+    <string name="profile_see_status">Ver el estado</string>
+    <string name="profile_email">Correo</string>
+    <string name="profile_name">Nombre</string>
+    <string name="profile_dni">DNI</string>
+    <string name="profile_phone">Teléfono</string>
+    <string name="profile_address">Dirección</string>
+    <string name="profile_not_started_body">Completa tu perfil para poder invertir.</string>
+
+    <!-- Aviso del inicio -->
+    <string name="home_kyc_notice_title">Verifica tu identidad</string>
+    <string name="home_kyc_notice_body">Te falta completar tu perfil para poder invertir.</string>
+    <string name="home_kyc_review_body">Estamos revisando tu perfil. Te avisaremos al terminar.</string>
+</resources>
