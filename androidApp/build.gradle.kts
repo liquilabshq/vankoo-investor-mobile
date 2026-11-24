@@ -5,6 +5,15 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// The Firebase project the app registers its push token with. The file is not in the
+// repository (see .gitignore): without it the build still succeeds and the app simply
+// runs without push notifications, so nobody needs a Firebase project to work on it.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.googleServices.get().pluginId)
+} else {
+    logger.lifecycle("androidApp/google-services.json not found: building without push notifications")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_11

@@ -35,6 +35,9 @@ coil = "3.6.2"
 napier = "2.7.1"
 # Lucide Icons
 lucide = "1.1.0"
+# Firebase Cloud Messaging (push notifications, Android only)
+firebaseBom = "35.2.0"
+googleServices = "4.6.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -106,6 +109,10 @@ napier = { module = "io.github.aakira:napier", version.ref = "napier" }
 ## Lucide Icons library for Compose Multiplatform (commonMain)
 icons-lucide = { module = "com.composables:icons-lucide", version.ref = "lucide" }
 
+# Firebase Cloud Messaging (androidMain): the BOM picks the version of each artifact
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
@@ -114,3 +121,5 @@ composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "k
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 # Kotlin Serialization plugin for JSON serialization
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+# Reads androidApp/google-services.json into the build (Firebase project and app ids)
+googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
