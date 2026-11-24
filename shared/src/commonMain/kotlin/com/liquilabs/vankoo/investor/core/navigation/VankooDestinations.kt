@@ -37,3 +37,12 @@ data object FinanceSection
 
 @Serializable
 data object ProfileRoute
+
+/**
+ * «Mis inversiones» (US12): the home's «Ver todas», opened up.
+ *
+ * Declared here and not in the investment context because the tab bar has to know it
+ * belongs to Inicio — it is reached from the home and keeps that tab lit.
+ */
+@Serializable
+data object MyInvestmentsRoute

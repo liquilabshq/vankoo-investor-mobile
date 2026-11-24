@@ -1,5 +1,13 @@
 package com.liquilabs.vankoo.investor.core.di
 
+import com.liquilabs.vankoo.investor.investment.application.GetPortfolio
+import com.liquilabs.vankoo.investor.investment.domain.repository.PortfolioRepository
+import com.liquilabs.vankoo.investor.investment.infrastructure.PortfolioApi
+import com.liquilabs.vankoo.investor.profile.application.GetMyInvestorProfile
+import com.liquilabs.vankoo.investor.profile.application.SubmitKyc
+import com.liquilabs.vankoo.investor.profile.application.UploadDniPhoto
+import com.liquilabs.vankoo.investor.profile.domain.repository.InvestorProfileRepository
+import com.liquilabs.vankoo.investor.profile.infrastructure.ProfileApi
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.liquilabs.vankoo.investor.core.config.AppConfig
@@ -88,6 +96,14 @@ class KoinGraphTest {
         koin.get<InvestInAuction>()
         koin.get<InvestorBalance>()
         koin.get<InvestorWallet>()
+        koin.get<PortfolioApi>()
+        koin.get<PortfolioRepository>()
+        koin.get<GetPortfolio>()
+        koin.get<ProfileApi>()
+        koin.get<InvestorProfileRepository>()
+        koin.get<GetMyInvestorProfile>()
+        koin.get<UploadDniPhoto>()
+        koin.get<SubmitKyc>()
     }
 
     private val testPlatformModule = module {

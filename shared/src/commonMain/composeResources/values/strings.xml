@@ -5,7 +5,6 @@
     <string name="error_network">No pudimos conectar con Vankoo. Inténtalo en unos minutos.</string>
     <string name="error_server">El servidor no respondió como esperábamos.</string>
     <string name="error_unexpected">Algo salió mal. Inténtalo de nuevo.</string>
-    <string name="home_signed_in_as">Sesión iniciada como</string>
     <string name="home_sign_out">Cerrar sesión</string>
 
     <!-- Barra de pestañas -->
@@ -14,10 +13,8 @@
     <string name="tab_wallet">Billetera</string>
     <string name="tab_profile">Perfil</string>
 
-    <!-- Secciones aún sin pantalla. Provisional: nadie diseñó este texto. -->
+    <!-- Mi perfil -->
     <string name="profile_title">Mi perfil</string>
-    <string name="placeholder_title">Todavía en construcción</string>
-    <string name="placeholder_body">Esta sección llegará en una próxima versión de la app.</string>
 
     <!-- Fechas -->
     <string-array name="month_short">

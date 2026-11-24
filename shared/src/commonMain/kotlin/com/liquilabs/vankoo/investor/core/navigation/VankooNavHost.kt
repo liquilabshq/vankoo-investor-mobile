@@ -27,6 +27,10 @@ import com.liquilabs.vankoo.investor.iam.presentation.navigation.SignInRoute
 import com.liquilabs.vankoo.investor.iam.presentation.navigation.iamGraph
 import com.liquilabs.vankoo.investor.investment.presentation.navigation.investmentGraph
 import com.liquilabs.vankoo.investor.profile.presentation.ProfileScreen
+import com.liquilabs.vankoo.investor.profile.presentation.kyc.KycScreen
+import com.liquilabs.vankoo.investor.profile.presentation.navigation.KycRoute
+import com.liquilabs.vankoo.investor.investment.presentation.navigation.AuctionDetailRoute
+import com.liquilabs.vankoo.investor.investment.presentation.portfolio.MyInvestmentsScreen
 import com.liquilabs.vankoo.investor.finance.presentation.navigation.financeGraph
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
@@ -90,11 +94,18 @@ fun VankooNavHost(
 
             composable<HomeRoute> {
                 HomeScreen(
-                    onSignedOut = {
-                        navController.navigate(SignInRoute()) {
-                            popUpTo<HomeRoute> { inclusive = true }
-                        }
-                    },
+                    onOpenKyc = { navController.navigate(KycRoute) },
+                    onTopUp = { navController.openTab(VankooTab.Wallet) },
+                    onOpenMarket = { navController.openTab(VankooTab.Market) },
+                    onOpenMyInvestments = { navController.navigate(MyInvestmentsRoute) },
+                    onOpenAuction = { auctionId -> navController.navigate(AuctionDetailRoute(auctionId)) },
+                )
+            }
+
+            composable<MyInvestmentsRoute> {
+                MyInvestmentsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenAuction = { auctionId -> navController.navigate(AuctionDetailRoute(auctionId)) },
                 )
             }
 
@@ -102,7 +113,20 @@ fun VankooNavHost(
 
             financeGraph(navController)
 
-            composable<ProfileRoute> { ProfileScreen() }
+            composable<ProfileRoute> {
+                ProfileScreen(
+                    onOpenKyc = { navController.navigate(KycRoute) },
+                    onSignedOut = { navController.signOutToSignIn() },
+                )
+            }
+
+            // Outside the tabs: the onboarding has a header with «Salir» and no bar.
+            composable<KycRoute> {
+                KycScreen(
+                    onGoHome = { navController.popBackStack<HomeRoute>(inclusive = false) },
+                    onSignedOut = { navController.signOutToSignIn() },
+                )
+            }
         }
 
         if (currentTab != null) {
@@ -112,6 +136,13 @@ fun VankooNavHost(
                 onSelect = { tab -> navController.openTab(tab) },
             )
         }
+    }
+}
+
+/** Back to sign-in with nothing of the signed-in stack left behind. */
+private fun NavHostController.signOutToSignIn() {
+    navigate(SignInRoute()) {
+        popUpTo<HomeRoute> { inclusive = true }
     }
 }
 
