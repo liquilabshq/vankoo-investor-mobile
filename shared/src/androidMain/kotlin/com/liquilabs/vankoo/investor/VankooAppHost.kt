@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import com.liquilabs.vankoo.investor.core.platform.CurrentActivity
 import com.liquilabs.vankoo.investor.finance.presentation.topup.ProviderReturn
 import com.liquilabs.vankoo.investor.finance.presentation.topup.ProviderReturnSignal
+import com.liquilabs.vankoo.investor.notification.presentation.RequestNotificationPermission
 import org.koin.compose.koinInject
 
 /**
@@ -41,6 +42,9 @@ class VankooAppHost {
         }
 
         providerReturns = koinInject()
+
+        // Sin este permiso Android 13+ no muestra ninguna notificación, push incluido.
+        RequestNotificationPermission()
 
         App(navController = controller)
     }

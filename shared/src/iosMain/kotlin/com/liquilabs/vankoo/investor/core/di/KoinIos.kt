@@ -5,6 +5,9 @@ import com.liquilabs.vankoo.investor.core.platform.IosUrlOpener
 import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.DATA_STORE_FILE_NAME
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
+import com.liquilabs.vankoo.investor.notification.domain.model.PushPlatform
+import com.liquilabs.vankoo.investor.notification.domain.repository.PushTokenSource
+import com.liquilabs.vankoo.investor.notification.infrastructure.UnavailablePushTokenSource
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -18,6 +21,9 @@ actual val platformModule: Module = module {
     single<UrlOpener> { IosUrlOpener() }
 
     single { createVankooDataStore(::dataStorePath) }
+
+    // No push on iOS yet: see UnavailablePushTokenSource for what it is waiting on.
+    single<PushTokenSource> { UnavailablePushTokenSource(PushPlatform.IOS) }
 }
 
 /**

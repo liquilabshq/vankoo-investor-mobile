@@ -30,9 +30,19 @@ import com.liquilabs.vankoo.investor.investment.domain.repository.AuctionReposit
 import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorBalance
 import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorWallet
 import com.liquilabs.vankoo.investor.investment.infrastructure.InvestmentApi
+import com.liquilabs.vankoo.investor.iam.domain.repository.BeforeSignOut
+import com.liquilabs.vankoo.investor.notification.application.KeepDeviceRegistered
+import com.liquilabs.vankoo.investor.notification.application.UnregisterThisDevice
+import com.liquilabs.vankoo.investor.notification.domain.model.PushPlatform
+import com.liquilabs.vankoo.investor.notification.domain.repository.DeviceRegistrationRepository
+import com.liquilabs.vankoo.investor.notification.domain.repository.PushTokenSource
+import com.liquilabs.vankoo.investor.notification.domain.repository.SignedInInvestor
+import com.liquilabs.vankoo.investor.notification.infrastructure.NotificationApi
+import com.liquilabs.vankoo.investor.notification.infrastructure.UnavailablePushTokenSource
 import io.ktor.client.HttpClient
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
@@ -88,6 +98,15 @@ class KoinGraphTest {
         koin.get<InvestInAuction>()
         koin.get<InvestorBalance>()
         koin.get<InvestorWallet>()
+        koin.get<PushTokenSource>()
+        koin.get<NotificationApi>()
+        koin.get<DeviceRegistrationRepository>()
+        koin.get<SignedInInvestor>()
+        koin.get<KeepDeviceRegistered>()
+        koin.get<UnregisterThisDevice>()
+        // SignOut collects these with getAll: a missing bind would silently skip the
+        // unregistering instead of failing here.
+        assertEquals(1, koin.getAll<BeforeSignOut>().size)
     }
 
     private val testPlatformModule = module {
@@ -95,5 +114,6 @@ class KoinGraphTest {
         single<UrlOpener> { UrlOpener { false } }
         // Never opened: DataStore does not touch the file until something reads it.
         single { createVankooDataStore { "build/koin-graph-test.preferences_pb" } }
+        single<PushTokenSource> { UnavailablePushTokenSource(PushPlatform.ANDROID) }
     }
 }

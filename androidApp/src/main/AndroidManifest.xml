@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!--
+      Android 13+ no muestra notificaciones sin este permiso, y además hay que pedirlo
+      en tiempo de ejecución: lo hace RequestNotificationPermission al iniciar sesión.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!--
       Desde Android 11 la app solo ve los paquetes que declara aquí. Sin esto,
@@ -24,6 +29,26 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <!--
+          Notificaciones push (FCM). Con la app en segundo plano Firebase pinta el push
+          él solo, con este icono y en este canal; el id del canal tiene que coincidir con
+          PushNotifications.CHANNEL_ID. Con la app abierta lo recibe VankooMessagingService.
+        -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="vankoo_default" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_vankoo" />
+
+        <service
+            android:name=".notification.infrastructure.VankooMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <!--
           singleTask y no singleTop: la hoja de Stripe (Custom Tab) vive en nuestra
           misma tarea, encima de esta actividad. Cuando Stripe redirige a vankoo://,

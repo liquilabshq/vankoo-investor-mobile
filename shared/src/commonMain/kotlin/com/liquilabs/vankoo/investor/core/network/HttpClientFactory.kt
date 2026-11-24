@@ -3,6 +3,8 @@ package com.liquilabs.vankoo.investor.core.network
 import com.liquilabs.vankoo.investor.core.config.AppConfig
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.api.createClientPlugin
 import io.ktor.client.plugins.defaultRequest
@@ -22,11 +24,20 @@ import kotlinx.serialization.json.Json
  * exception to catch. Turning it on would push every rejection through the same
  * throw-and-inspect path and make the problem+json body harder to reach than the
  * status. [safeApiCall] is where a response becomes a result.
+ *
+ * [engine] is for tests: a `MockEngine` there exercises this exact configuration —
+ * the bearer, the base URL, the JSON — instead of a copy of it. The app passes nothing
+ * and each platform's engine is picked up from its source set.
  */
 fun createVankooHttpClient(
     config: AppConfig,
     tokens: AuthTokenSource,
-): HttpClient = HttpClient {
+    engine: HttpClientEngine? = null,
+): HttpClient =
+    if (engine == null) HttpClient { vankooConfig(config, tokens) }
+    else HttpClient(engine) { vankooConfig(config, tokens) }
+
+private fun HttpClientConfig<*>.vankooConfig(config: AppConfig, tokens: AuthTokenSource) {
     expectSuccess = false
 
     install(ContentNegotiation) {
