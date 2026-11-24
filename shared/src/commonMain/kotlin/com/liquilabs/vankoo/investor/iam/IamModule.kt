@@ -45,7 +45,8 @@ val iamModule = module {
     factory { SignUp(get()) }
     factory { RequestPasswordReset(get()) }
     factory { ResetPassword(get()) }
-    factory { SignOut(get()) }
+    // Every BeforeSignOut another context declares; none is also fine.
+    factory { SignOut(get(), getAll()) }
     factory { ObserveSession(get()) }
 
     viewModelOf(::SignInViewModel)
