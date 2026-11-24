@@ -52,22 +52,24 @@ enum class PositionState {
 /**
  * Everything the investor owns, and the totals the home and «Mis inversiones» show.
  *
- * Cancelled shares are listed but never counted: that money is back in the wallet.
+ * [invested] and [expectedReturn] are about the money that is out right now — shares
+ * still in auction or waiting for the payer — so the second is always the first plus
+ * its profit, as the mockup's panel reads. What already came back, or never left, is
+ * in [byState] and the list, not in those two figures.
  */
 data class Portfolio(val positions: List<PortfolioPosition>) {
 
-    private val live: List<PortfolioPosition> = positions.filter { it.state != PositionState.Cancelled }
+    private val outstanding: List<PortfolioPosition> =
+        positions.filter { it.state == PositionState.Funding || it.state == PositionState.AwaitingPayment }
 
-    val count: Int get() = live.size
+    /** Shares that count as investments: all but the ones whose money came back. */
+    val count: Int get() = positions.count { it.state != PositionState.Cancelled }
 
-    /** Everything ever put in, cancellations aside. */
-    val invested: Money get() = live.total { it.invested }
+    /** The money invested right now. */
+    val invested: Money get() = outstanding.total { it.invested }
 
-    /** What is still to be collected: the shares that have neither paid nor defaulted. */
-    val expectedReturn: Money
-        get() = live
-            .filter { it.state == PositionState.Funding || it.state == PositionState.AwaitingPayment }
-            .total { it.expectedReturn }
+    /** What that money collects at maturity, profit included. */
+    val expectedReturn: Money get() = outstanding.total { it.expectedReturn }
 
     /** Invested amount and count by state, in the order the chart draws them. */
     val byState: List<StateSlice>

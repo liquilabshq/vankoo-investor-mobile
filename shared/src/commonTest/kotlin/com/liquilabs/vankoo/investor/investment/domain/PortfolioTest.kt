@@ -38,11 +38,13 @@ class PortfolioTest {
     @Test
     fun cancelledSharesAreListedButNeverCounted() {
         assertEquals(3, portfolio.count)
-        assertEquals(600_00, portfolio.invested.amountMinor)
+        assertEquals(4, portfolio.positions.size)
     }
 
     @Test
-    fun theExpectedReturnOnlyCountsWhatIsStillToCollect() {
+    fun investedAndExpectedAreTheMoneyOutRightNow() {
+        // Funding + awaiting payment only: collected and returned money is not "invested".
+        assertEquals(300_00, portfolio.invested.amountMinor)
         assertEquals(330_00, portfolio.expectedReturn.amountMinor)
     }
 

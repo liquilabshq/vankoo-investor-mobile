@@ -59,5 +59,6 @@
 
     <string name="home_kyc_notice_title">Verify your identity</string>
     <string name="home_kyc_notice_body">You still need to complete your profile to invest.</string>
+    <string name="home_kyc_rejected_body">We could not verify your identity. Check the reason.</string>
     <string name="home_kyc_review_body">We are reviewing your profile. We will let you know when it is done.</string>
 </resources>

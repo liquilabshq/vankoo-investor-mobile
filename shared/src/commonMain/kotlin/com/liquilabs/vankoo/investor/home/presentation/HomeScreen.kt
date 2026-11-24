@@ -54,12 +54,14 @@ import vankoo.shared.generated.resources.home_investments_all
 import vankoo.shared.generated.resources.home_investments_title
 import vankoo.shared.generated.resources.home_kyc_notice_body
 import vankoo.shared.generated.resources.home_kyc_notice_title
+import vankoo.shared.generated.resources.home_kyc_rejected_body
 import vankoo.shared.generated.resources.home_kyc_review_body
 import vankoo.shared.generated.resources.home_opportunities_all
 import vankoo.shared.generated.resources.home_opportunities_title
 import vankoo.shared.generated.resources.home_retry
 import vankoo.shared.generated.resources.home_top_up
 import vankoo.shared.generated.resources.profile_complete_cta
+import vankoo.shared.generated.resources.profile_see_status
 
 /**
  * «Inicio», as `APP · Mockups › Inicio · Con datos` and `· Vacío`.
@@ -130,13 +132,18 @@ fun HomeScreen(
 
             when (state.kycStage) {
                 KycStage.NotStarted, KycStage.Rejected -> {
+                    val rejected = state.kycStage == KycStage.Rejected
                     VankooNotice(
                         title = stringResource(Res.string.home_kyc_notice_title),
-                        text = stringResource(Res.string.home_kyc_notice_body),
-                        tone = VankooNoticeTone.Warning,
+                        text = stringResource(
+                            if (rejected) Res.string.home_kyc_rejected_body else Res.string.home_kyc_notice_body,
+                        ),
+                        tone = if (rejected) VankooNoticeTone.Error else VankooNoticeTone.Warning,
                     )
                     VankooButton(
-                        text = stringResource(Res.string.profile_complete_cta),
+                        text = stringResource(
+                            if (rejected) Res.string.profile_see_status else Res.string.profile_complete_cta,
+                        ),
                         onClick = onOpenKyc,
                         modifier = Modifier.fillMaxWidth(),
                         variant = VankooButtonVariant.Ghost,

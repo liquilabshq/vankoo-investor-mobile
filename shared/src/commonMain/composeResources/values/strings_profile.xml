@@ -63,5 +63,6 @@
     <!-- Aviso del inicio -->
     <string name="home_kyc_notice_title">Verifica tu identidad</string>
     <string name="home_kyc_notice_body">Te falta completar tu perfil para poder invertir.</string>
+    <string name="home_kyc_rejected_body">No pudimos verificar tu identidad. Revisa el motivo.</string>
     <string name="home_kyc_review_body">Estamos revisando tu perfil. Te avisaremos al terminar.</string>
 </resources>
