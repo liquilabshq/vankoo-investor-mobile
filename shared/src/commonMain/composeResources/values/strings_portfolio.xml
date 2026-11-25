@@ -1,0 +1,42 @@
+<resources>
+    <!-- Inicio (Figma: APP · Mockups › Inicio) -->
+    <string name="home_invested_label">Invertido</string>
+    <!-- «devolución esperada S/ 26,180.00» -->
+    <string name="home_expected_caption">devolución esperada %1$s</string>
+    <string name="home_invested_caption_empty">todavía no has invertido</string>
+    <string name="home_available_label">Disponible para invertir</string>
+    <string name="home_top_up">Recargar</string>
+    <string name="home_investments_title">Tus inversiones</string>
+    <string name="home_investments_all">Ver todas</string>
+    <string name="home_opportunities_title">Oportunidades</string>
+    <string name="home_opportunities_all">Ver el mercado</string>
+    <string name="home_empty_title">Empieza a invertir</string>
+    <string name="home_empty_body">En el mercado hay facturas ya validadas con SUNAT. Eliges cuánto pones y cobras cuando el pagador paga.</string>
+    <string name="home_empty_cta">Ver el mercado</string>
+    <string name="home_retry">Reintentar</string>
+
+    <!-- PENDIENTE DE DISEÑO: el resumen con gráfico no está en el mockup del inicio. -->
+    <string name="portfolio_summary_title">Tu portafolio</string>
+    <!-- «3 participaciones» -->
+    <string name="portfolio_count_one">%1$s participación</string>
+    <string name="portfolio_count_other">%1$s participaciones</string>
+    <string name="portfolio_chart_description">Monto invertido por estado</string>
+
+    <string name="position_state_funding">En subasta</string>
+    <string name="position_state_awaiting">Por cobrar</string>
+    <string name="position_state_collected">Cobrada</string>
+    <string name="position_state_defaulted">Impaga</string>
+    <string name="position_state_cancelled">Devuelta</string>
+
+    <!-- Fila: «12.5 % · vence 30 sep» -->
+    <string name="position_subtitle_due">%1$s % · vence %2$s</string>
+    <string name="position_subtitle_state">%1$s % · %2$s</string>
+
+    <!-- Mis inversiones (US12) -->
+    <string name="my_investments_title">Mis inversiones</string>
+    <string name="my_investments_filter_all">Todas</string>
+    <string name="my_investments_empty_title">Todavía no tienes inversiones</string>
+    <string name="my_investments_empty_body">Cuando compres una parte de una factura, la verás aquí con su estado.</string>
+    <string name="my_investments_empty_filter">No tienes inversiones en este estado.</string>
+    <string name="my_investments_expected">Cobrarás %1$s</string>
+</resources>

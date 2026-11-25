@@ -1,0 +1,64 @@
+<resources>
+    <string name="kyc_sign_out">Sign out</string>
+    <string name="kyc_title">Complete your profile</string>
+    <string name="kyc_subtitle">We verify your identity before you can invest. It only happens once.</string>
+    <string name="kyc_section_personal">Your details</string>
+    <string name="kyc_section_address">Billing address</string>
+    <string name="kyc_section_document">Identity document</string>
+    <string name="kyc_dni">DNI</string>
+    <string name="kyc_first_name">First names</string>
+    <string name="kyc_last_name">Last names</string>
+    <string name="kyc_phone">Phone</string>
+    <string name="kyc_street">Street</string>
+    <string name="kyc_city">City</string>
+    <string name="kyc_state">Region</string>
+    <string name="kyc_postal_code">Postal code</string>
+    <string name="kyc_country">Country</string>
+    <string name="kyc_country_default">Perú</string>
+    <string name="kyc_submit">Send for verification</string>
+    <string name="kyc_error_dni">A DNI has 8 digits.</string>
+    <string name="kyc_error_required">Fill in this field.</string>
+    <string name="kyc_error_photo">Upload a photo of your DNI.</string>
+    <string name="kyc_upload_title">Photo of your DNI</string>
+    <string name="kyc_upload_body">The side with your photo, well lit and with the edges in. JPG or PNG.</string>
+    <string name="kyc_upload_take">Take photo</string>
+    <string name="kyc_upload_gallery">Choose from gallery</string>
+    <string name="kyc_upload_done">DNI photo uploaded</string>
+    <string name="kyc_upload_replace">Change photo</string>
+    <string name="kyc_upload_uploading">Uploading the photo…</string>
+    <string name="kyc_retry">Try again</string>
+
+    <string name="kyc_review_title">We are reviewing your profile</string>
+    <string name="kyc_review_body">We are checking your identity against the document you sent.</string>
+    <string name="kyc_review_notice_title">You can come in, but not invest yet</string>
+    <string name="kyc_review_notice_body">You will be able to top up your wallet and join auctions once we verify you.</string>
+    <string name="kyc_go_home">Go to home</string>
+    <string name="kyc_refresh">Check again</string>
+
+    <string name="kyc_rejected_title">We could not verify your identity</string>
+    <string name="kyc_rejected_body">Check what we found.</string>
+    <string name="kyc_rejected_notice_title">Reason</string>
+    <string name="kyc_rejected_support">It cannot be resent from the app yet. Write to us and we will review it with you.</string>
+
+    <string name="kyc_verified_title">Your identity is verified</string>
+    <string name="kyc_verified_body">You can now top up your wallet and invest in auctions.</string>
+
+    <string name="profile_status_label">Identity verification</string>
+    <string name="profile_status_not_started">Not completed</string>
+    <string name="profile_status_in_review">In review</string>
+    <string name="profile_status_verified">Verified</string>
+    <string name="profile_status_rejected">Rejected</string>
+    <string name="profile_complete_cta">Complete profile</string>
+    <string name="profile_see_status">See status</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_dni">DNI</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_not_started_body">Complete your profile to be able to invest.</string>
+
+    <string name="home_kyc_notice_title">Verify your identity</string>
+    <string name="home_kyc_notice_body">You still need to complete your profile to invest.</string>
+    <string name="home_kyc_rejected_body">We could not verify your identity. Check the reason.</string>
+    <string name="home_kyc_review_body">We are reviewing your profile. We will let you know when it is done.</string>
+</resources>
