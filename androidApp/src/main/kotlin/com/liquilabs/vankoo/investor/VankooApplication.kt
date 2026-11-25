@@ -7,7 +7,7 @@ import com.liquilabs.vankoo.investor.notification.startPushNotificationsAndroid
 class VankooApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        startKoinAndroid(this)
+        startKoinAndroid(this, BuildConfig.API_BASE_URL)
         startPushNotificationsAndroid(this)
     }
 }
