@@ -22,6 +22,7 @@ enum class VankooTab {
 fun NavDestination.tab(): VankooTab? = hierarchy.firstNotNullOfOrNull { destination ->
     when {
         destination.hasRoute<HomeRoute>() -> VankooTab.Home
+        destination.hasRoute<MyInvestmentsRoute>() -> VankooTab.Home
         destination.hasRoute<MarketSection>() -> VankooTab.Market
         destination.hasRoute<FinanceSection>() -> VankooTab.Wallet
         destination.hasRoute<ProfileRoute>() -> VankooTab.Profile

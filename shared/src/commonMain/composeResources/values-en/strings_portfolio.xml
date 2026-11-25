@@ -1,0 +1,36 @@
+<resources>
+    <string name="home_invested_label">Invested</string>
+    <string name="home_expected_caption">expected return %1$s</string>
+    <string name="home_invested_caption_empty">you have not invested yet</string>
+    <string name="home_available_label">Available to invest</string>
+    <string name="home_top_up">Top up</string>
+    <string name="home_investments_title">Your investments</string>
+    <string name="home_investments_all">See all</string>
+    <string name="home_opportunities_title">Opportunities</string>
+    <string name="home_opportunities_all">See the market</string>
+    <string name="home_empty_title">Start investing</string>
+    <string name="home_empty_body">The market has invoices already validated with SUNAT. You choose how much to put in and collect when the payer pays.</string>
+    <string name="home_empty_cta">See the market</string>
+    <string name="home_retry">Try again</string>
+
+    <string name="portfolio_summary_title">Your portfolio</string>
+    <string name="portfolio_count_one">%1$s share</string>
+    <string name="portfolio_count_other">%1$s shares</string>
+    <string name="portfolio_chart_description">Amount invested by state</string>
+
+    <string name="position_state_funding">In auction</string>
+    <string name="position_state_awaiting">To collect</string>
+    <string name="position_state_collected">Collected</string>
+    <string name="position_state_defaulted">Unpaid</string>
+    <string name="position_state_cancelled">Returned</string>
+
+    <string name="position_subtitle_due">%1$s % · due %2$s</string>
+    <string name="position_subtitle_state">%1$s % · %2$s</string>
+
+    <string name="my_investments_title">My investments</string>
+    <string name="my_investments_filter_all">All</string>
+    <string name="my_investments_empty_title">You have no investments yet</string>
+    <string name="my_investments_empty_body">When you buy a share of an invoice, you will see it here with its state.</string>
+    <string name="my_investments_empty_filter">You have no investments in this state.</string>
+    <string name="my_investments_expected">You will collect %1$s</string>
+</resources>

@@ -3,14 +3,12 @@ package com.liquilabs.vankoo.investor.investment.presentation.confirm
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.liquilabs.vankoo.investor.core.format.MoneyFormat
-import com.liquilabs.vankoo.investor.core.result.AppError
 import com.liquilabs.vankoo.investor.core.result.AppResult
 import com.liquilabs.vankoo.investor.iam.application.ObserveSession
 import com.liquilabs.vankoo.investor.investment.application.GetAuction
-import com.liquilabs.vankoo.investor.investment.application.InvestInAuction
 import com.liquilabs.vankoo.investor.investment.domain.model.Currency
-import com.liquilabs.vankoo.investor.investment.domain.model.DebitedButNotInvested
 import com.liquilabs.vankoo.investor.investment.domain.model.Money
+import com.liquilabs.vankoo.investor.investment.domain.repository.AuctionRepository
 import com.liquilabs.vankoo.investor.investment.domain.repository.InvestorBalance
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -30,17 +28,19 @@ import kotlin.uuid.Uuid
  * people are changing while this screen is open. The wallet is read beside it, in
  * parallel, because neither answer depends on the other.
  *
- * Confirming costs money now: [InvestInAuction] debits the wallet and then buys the
- * share, and what this screen holds across attempts is the debit's Idempotency-Key —
- * the same bargain the top-up makes with its own. It is minted once per attempt and
- * only spent on success: the same key replays the same debit, whose reference is
- * what Investment deduplicates the share on, so a tap that timed out anywhere can be
- * tapped again without paying or buying twice.
+ * Confirming costs money, and Investment is the one that charges it: buying the share
+ * debits the wallet on the server, before the share is granted, so this screen makes
+ * a single call and never touches the wallet itself. What it holds across attempts is
+ * the purchase's `transactionId`, which is also the debit's Idempotency-Key on the
+ * server: minted once per attempt and only spent on success, so a tap that timed out
+ * can be tapped again without paying or buying twice.
  *
- * A new amount is a new attempt and gets a new key — except after
- * [DebitedButNotInvested], when the money for the old amount has already left the
- * wallet and only a retry with that same amount can turn it into a share. The field
- * is frozen then, and the notice says why.
+ * A new amount is a new attempt and gets a new key: the same key with another amount
+ * would be refused as a conflict, and rightly, because it is another request.
+ *
+ * Until November 2026 the app debited Finance first and then bought the share, and
+ * had to cope with the money leaving and the share not arriving. That cannot happen
+ * from here any more: Investment checks the auction before it charges.
  */
 @OptIn(ExperimentalUuidApi::class)
 class ConfirmInvestmentViewModel(
@@ -48,7 +48,7 @@ class ConfirmInvestmentViewModel(
     private val observeSession: ObserveSession,
     private val getAuction: GetAuction,
     private val investorBalance: InvestorBalance,
-    private val investInAuction: InvestInAuction,
+    private val auctions: AuctionRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ConfirmInvestmentUiState())
@@ -83,8 +83,6 @@ class ConfirmInvestmentViewModel(
         // Only what could still become an amount gets in; a letter is dropped rather
         // than shown and then flagged.
         if (value.isNotEmpty() && MoneyFormat.parseMinor(value) == null) return
-        // The amount is spoken for: see the class comment.
-        if (_state.value.awaitsRetryOfDebitedAmount) return
         // A different amount under the same key would be refused as a conflict, and
         // rightly: it is a different request.
         idempotencyKey = Uuid.random().toString()
@@ -106,29 +104,22 @@ class ConfirmInvestmentViewModel(
             val investorId = observeSession().first()?.user?.id ?: return@launch
             _state.update { it.copy(submitting = true, error = null) }
 
-            val result = investInAuction(
+            val result = auctions.invest(
                 auctionId = auctionId,
                 investorId = investorId,
                 amount = Money(amountMinor, CURRENCY),
-                idempotencyKey = idempotencyKey,
+                transactionId = idempotencyKey,
             )
 
             when (result) {
                 is AppResult.Success -> {
                     idempotencyKey = Uuid.random().toString()
-                    _state.update { it.copy(submitting = false, done = result.data, pendingDebit = null) }
+                    _state.update { it.copy(submitting = false, done = result.data) }
                 }
 
-                is AppResult.Failure -> _state.update {
-                    // Remembered beyond this one error: a later failure of another
-                    // kind must not unfreeze the amount while the money is still out.
-                    val debited = (result.error as? AppError.Business)?.reason as? DebitedButNotInvested
-                    it.copy(
-                        submitting = false,
-                        error = result.error,
-                        pendingDebit = debited ?: it.pendingDebit,
-                    )
-                }
+                // «insufficient-balance» arrives as InvestmentFailure.InsufficientBalance,
+                // read from the `code` Investment now answers with.
+                is AppResult.Failure -> _state.update { it.copy(submitting = false, error = result.error) }
             }
         }
     }

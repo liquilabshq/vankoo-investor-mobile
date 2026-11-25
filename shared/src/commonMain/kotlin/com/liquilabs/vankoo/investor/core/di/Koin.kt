@@ -6,6 +6,8 @@ import com.liquilabs.vankoo.investor.iam.iamModule
 import com.liquilabs.vankoo.investor.finance.financeModule
 import com.liquilabs.vankoo.investor.investment.investmentModule
 import com.liquilabs.vankoo.investor.notification.notificationModule
+import com.liquilabs.vankoo.investor.investment.portfolioModule
+import com.liquilabs.vankoo.investor.profile.profileModule
 import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -31,6 +33,8 @@ val vankooModules: List<Module> = listOf(
     financeModule,
     investmentModule,
     notificationModule,
+    portfolioModule,
+    profileModule,
 )
 
 /**
