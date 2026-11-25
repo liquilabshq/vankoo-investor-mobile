@@ -76,12 +76,9 @@ import vankoo.shared.generated.resources.confirm_use_affordable
  * lines `Auction.addInvestment` runs on the other side. They are an estimate until the
  * service answers, and «Hecho» prints what it actually granted.
  *
- * Confirming moves the wallet: the amount is debited before the share is bought (see
- * `InvestInAuction`), so «Disponible» is a real limit and «Saldo insuficiente» has a
- * server-side twin for the race the screen cannot see. The one outcome that gets its
- * own wording is the money leaving and the share not arriving — the field freezes on
- * that amount and the notice asks for a retry, because only a retry with the same
- * amount can finish what the first tap started.
+ * Confirming moves the wallet: Investment debits it before granting the share, so
+ * «Disponible» is a real limit and «Saldo insuficiente» has a server-side twin for the
+ * race the screen cannot see (the balance changed after it was read).
  */
 @Composable
 fun ConfirmInvestmentScreen(
@@ -178,10 +175,7 @@ private fun ColumnScope.FormBody(
             onValueChange = onAmountChange,
             currencySymbol = symbol,
             isError = state.shortfallMinor != null || state.belowMinimum || state.aboveAuction,
-            // Frozen while a debit for this amount waits on its share: the view model
-            // would drop the keystroke anyway, and a field that looks live but is not
-            // would be worse than one that says so.
-            enabled = !state.submitting && !state.awaitsRetryOfDebitedAmount,
+            enabled = !state.submitting,
         )
 
         // The two ends of the field: what there is to spend, and the first rule that
