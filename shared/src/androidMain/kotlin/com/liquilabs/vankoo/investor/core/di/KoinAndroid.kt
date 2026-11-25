@@ -7,9 +7,12 @@ import com.liquilabs.vankoo.investor.core.platform.CurrentActivity
 import com.liquilabs.vankoo.investor.core.platform.UrlOpener
 import com.liquilabs.vankoo.investor.core.storage.DATA_STORE_FILE_NAME
 import com.liquilabs.vankoo.investor.core.storage.createVankooDataStore
+import com.liquilabs.vankoo.investor.notification.domain.repository.PushTokenSource
+import com.liquilabs.vankoo.investor.notification.infrastructure.FirebasePushTokenSource
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 actual val platformModule: Module = module {
@@ -25,6 +28,10 @@ actual val platformModule: Module = module {
         val context: Context = androidApplication()
         createVankooDataStore { context.filesDir.resolve(DATA_STORE_FILE_NAME).absolutePath }
     }
+
+    // One instance: VankooMessagingService feeds it new tokens and KeepDeviceRegistered
+    // reads them, so both have to hold the same one.
+    single { FirebasePushTokenSource(androidApplication()) } bind PushTokenSource::class
 }
 
 /**

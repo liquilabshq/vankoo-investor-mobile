@@ -89,6 +89,11 @@ kotlin {
             implementation(libs.androidx.browser)
             // LocalActivity, so the opener can launch the sheet in our own task
             implementation(libs.androidx.activity.compose)
+            // Push notifications: the device token and the messages, through FCM
+            implementation(project.dependencies.platform(libs.firebase.bom))
+            implementation(libs.firebase.messaging)
+            // NotificationCompat, to show a push while the app is in the foreground
+            implementation(libs.androidx.core.ktx)
         }
         iosMain.dependencies {
             // Ktor for iOS
