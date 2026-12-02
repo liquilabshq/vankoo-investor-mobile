@@ -5,6 +5,15 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+// The Firebase project the app registers its push token with. The file is not in the
+// repository (see .gitignore): without it the build still succeeds and the app simply
+// runs without push notifications, so nobody needs a Firebase project to work on it.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.googleServices.get().pluginId)
+} else {
+    logger.lifecycle("androidApp/google-services.json not found: building without push notifications")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_11
@@ -29,6 +38,10 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
+        // A dónde llama la app: el gateway local desde el emulador por defecto, o
+        // el despliegue en la nube con -Pvankoo.apiBaseUrl=https://… al compilar.
+        val apiBaseUrl = (project.findProperty("vankoo.apiBaseUrl") as String?) ?: "http://10.0.2.2:8080"
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
     packaging {
         resources {
@@ -50,5 +63,6 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }

@@ -1,0 +1,11 @@
+{
+  "Simulator Target Bundle": "com.liquilabs.vankoo.investor.Vankoo",
+  "aps": {
+    "alert": {
+      "title": "Inversión realizada",
+      "body": "Tu inversión de S/ 100.00 quedó registrada.\nLa subasta ya lleva S/ 600.00 financiados."
+    },
+    "sound": "default"
+  },
+  "type": "INVESTMENT_CONFIRMED"
+}

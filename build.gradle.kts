@@ -6,4 +6,8 @@ plugins {
     alias(libs.plugins.composeMultiplatform) apply false
     alias(libs.plugins.composeCompiler) apply false
     alias(libs.plugins.kotlinMultiplatform) apply false
+    // Kotlin Serialization plugin is applied in the shared module, so we don't need to apply it here
+    alias(libs.plugins.kotlinSerialization) apply false
+    // Applied by androidApp only when its google-services.json is present
+    alias(libs.plugins.googleServices) apply false
 }
